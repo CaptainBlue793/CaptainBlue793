@@ -1,14 +1,20 @@
 # Profile skills
 
-`skills-dark.svg` and `skills-light.svg` use the technology names and brand icons
-from the sibling DevDen portfolio. The generator selects the eight profile
-categories and the technologies with matching icons. It groups them into
-four rows of seven, with each category name centered above its icons.
-The 672 × 351 graphics use 36-unit logos and 12-unit captions.
+`skills-dark.svg` and `skills-light.svg` use the categories, order, technology
+names and brand icons in `Portfolio/src/content.ts` and `Portfolio/src/BrandIcon.tsx`,
+with profile overrides: omit GitHub, JavaScript and React, and rename Cloud to Deployment, adding Azure
+alongside AWS. Both cloud providers use their names without service details.
+The shorter category labels are Languages, Databases, AI/ML, Agents, Frontend,
+APIs, Deployment and Tools.
+They retain the original row design: neutral uppercase category labels on the
+left, right-aligned brand logos, transparent backgrounds, and no tiles, terminal
+markers, or dividers. Each logo has a small centered technology name below it.
+Rows are 80 units high with 48-unit logos, 60-unit icon spacing and 10-unit captions.
+Captions begin 64 units into each row, with 10 units between caption lines.
+The final row has 12 fewer units of bottom padding to bring the footer closer.
 Category labels use Cascadia Mono Bold outlines, preserving the font on all
 devices without requiring an installed font. Technology captions retain Arial.
-The README shows six tools in `core-dark.svg` or `core-light.svg`.
-Expanding **Full tech stack** reveals all eight categories and 28 technologies.
+All eight categories and 28 technologies are displayed.
 Technology names remain in accessible labels, SVG
 titles/descriptions, and the README image's alternative text.
 All images are embedded locally; no icon service is needed to display them.
@@ -22,33 +28,7 @@ node scripts/sync-portfolio-skills.mjs
 
 An alternate portfolio path can be supplied as the first argument.
 The README uses relative URLs for the skills SVGs so it displays the version
-from the current commit.
-
-## GitHub stats
-
-The daily `profile-stats.yml` workflow runs `python3 scripts/build-profile-stats.py`
-with the built-in GitHub token. It commits changed activity and repository cards.
-Use the Actions tab to refresh manually. For a local preview, run the script
-with Python 3.10+ and an authenticated GitHub CLI. The contribution totals
-reflect the activity visible to the token, so check the public profile before
-publishing graphics generated with a personal account.
-
-The activity card uses GitHub's past-year contribution calendar. Any day with
-contributions counts as active. The longest run of consecutive active days
-in that window is the longest streak. The repository and star counts cover
-all owned public repositories. Primary languages exclude forks. Each
-repository with a detected primary language counts once in the bar.
-If there are more than four languages, the remaining languages after the
-top three appear under Other.
-
-The tier uses the [GitHub Readme Stats formula](https://github.com/anuraghazra/github-readme-stats/blob/master/src/calculateRank.js)
-with its default [input periods](https://github.com/anuraghazra/github-readme-stats/blob/master/src/fetchers/stats.js).
-It combines past-year commits and reviews with lifetime pull requests and
-issues, current stars and followers. The displayed pull request count covers
-the past year only. The ring shows the weighted score. This community rating
-is independent of GitHub's achievements. See the [MIT license](../../scripts/GITHUB-README-STATS-LICENSE.txt).
-
-## Asset sources
+from the current commit. The wave footer URL remains pinned to a published commit.
 
 To rebuild the category outlines after changing labels, run
 `scripts/build-category-labels.py` with the `starGPU` Python environment. It uses
@@ -73,7 +53,8 @@ portfolio brand red; AWS and black Simple Icons marks adapt to the theme.
 - Category outlines: Microsoft Cascadia Mono, https://github.com/microsoft/cascadia-code.
   See `CASCADIA-MONO-LICENSE.txt`. The font file itself is not redistributed.
 - `wave-footer.svg` retains the original Capsule Render gradient and animations,
-  with 28 units of empty top space cropped. The asset is retained for reuse.
-  Source: https://github.com/kyechan99/capsule-render (MIT).
+  with 28 units of empty top space cropped. The README places it immediately
+  below the skills in the same paragraph. Original hosted markup is preserved
+  in a README comment. Source: https://github.com/kyechan99/capsule-render (MIT).
 
 Brand names and marks belong to their respective owners.
