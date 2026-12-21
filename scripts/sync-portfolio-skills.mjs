@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const style = JSON.parse(readFileSync(resolve(root, 'scripts/profile-style.json'), 'utf8'));
 const portfolio = resolve(process.argv[2] ?? resolve(root, '../DevDen'));
 const require = createRequire(resolve(portfolio, 'package.json'));
 const icons = require('simple-icons');
@@ -106,25 +107,26 @@ for (const [theme, palette] of Object.entries(themes)) {
   for (const layout of ['wide', 'narrow']) {
     // Both layouts keep the four groups in a 2 x 2 grid.
     const narrow = layout === 'narrow';
-    const width = narrow ? 480 : 676;
-    const rowHeight = narrow ? 74 : 68;
+    // Match the metrics viewBox so both graphics scale text identically.
+    const width = style.width[layout];
+    const rowHeight = narrow ? 51 : 68;
     const height = rowHeight * 2;
-    const columnStep = width / 2 + 8;
-    const iconStep = narrow ? 31 : 46;
+    const columnStep = width / 2 + (narrow ? 5 : 8);
+    const iconStep = narrow ? 21.5 : 46;
     const panels = groups.map((group, i) => {
       const x = (i % 2) * columnStep;
       const y = Math.floor(i / 2) * rowHeight;
       const logos = group.items.map((name, index) => {
-        const left = 10 + index * iconStep;
-        return `<g transform="translate(${left} ${narrow ? 36 : 32})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
+        const left = (narrow ? 7 : 10) + index * iconStep;
+        return `<g transform="translate(${left} ${narrow ? 25 : 32}) scale(${narrow ? 0.6875 : 1})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
       });
       return `<g transform="translate(${x} ${y})">
-<path transform="translate(9 ${narrow ? 11 : 8})" d="${group.path}" fill="none" stroke="${palette.blue}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="${narrow ? 24 : 21}" fill="${palette.blue}" font-size="${narrow ? 18 : 15}" font-weight="600">${escape(group.title)}</text>
+<path transform="translate(${narrow ? 6 : 9} ${narrow ? 7 : 9}) scale(${narrow ? 0.75 : 0.875})" d="${group.path}" fill="none" stroke="${palette.blue}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="${narrow ? 22 : 32}" y="${narrow ? 17 : 21}" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
 ${logos.join('\n')}
 </g>`;
     });
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="${style.fontFamily}" font-size="${style.fontSize}">
 <title id="title">Tech stack</title>
 <desc id="desc">${escape(description)}</desc>
 ${divider}
