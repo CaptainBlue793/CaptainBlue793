@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="330" height="434" viewBox="0 0 330 434" font-family="Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">Contributions and primary languages</title><desc id="desc">Contribution calendar · 26 weeks · Current streak · 6d · Best in 12 mo · 7d · Top languages · By primary language of each repository · Python · 53.8% · Jupyter Notebook · 30.8% · HTML · 7.7% · TypeScript · 7.7%</desc>
+<title id="title">Contributions and primary languages</title><desc id="desc">Contribution calendar · 26 weeks · Current streak · 5d · Best in 12 mo · 7d · Top languages · By primary language of each repository · Python · 53.8% · Jupyter Notebook · 30.8% · HTML · 7.7% · TypeScript · 7.7%</desc>
 <path transform="translate(9 29)" d="M2 3H14V14H2ZM2 7H14M5 1V5M11 1V5" fill="none" stroke="#0969da" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="34" y="42" font-size="17" fill="#0969da" font-weight="600" text-anchor="start">Contribution calendar</text>
 <text x="320" y="42" font-size="12" fill="#59636e" font-weight="400" text-anchor="end">26 weeks</text>
@@ -179,9 +179,8 @@
 <g transform="translate(249.75 167.05)" fill="#aceebb"><path d="M-9 0l9 3.3 9-3.3v7l-9 3.3-9-3.3Z"/><path d="M-9 0l9 3.3v7l-9-3.3Z" fill="#000" opacity=".18"/><path d="M9 0L0 3.3v7l9-3.3Z" fill="#000" opacity=".36"/><path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>
 <g transform="translate(240.50 174.50)" fill="#aceebb"><path d="M-9 0l9 3.3 9-3.3v3l-9 3.3-9-3.3Z"/><path d="M-9 0l9 3.3v3l-9-3.3Z" fill="#000" opacity=".18"/><path d="M9 0L0 3.3v3l9-3.3Z" fill="#000" opacity=".36"/><path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>
 <g transform="translate(305.25 147.25)" fill="#4ac26b"><path d="M-9 0l9 3.3 9-3.3v13l-9 3.3-9-3.3Z"/><path d="M-9 0l9 3.3v13l-9-3.3Z" fill="#000" opacity=".18"/><path d="M9 0L0 3.3v13l9-3.3Z" fill="#000" opacity=".36"/><path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>
-<g transform="translate(296.00 154.70)" fill="#aceebb"><path d="M-9 0l9 3.3 9-3.3v9l-9 3.3-9-3.3Z"/><path d="M-9 0l9 3.3v9l-9-3.3Z" fill="#000" opacity=".18"/><path d="M9 0L0 3.3v9l9-3.3Z" fill="#000" opacity=".36"/><path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>
-<g transform="translate(286.75 162.15)" fill="#aceebb"><path d="M-9 0l9 3.3 9-3.3v5l-9 3.3-9-3.3Z"/><path d="M-9 0l9 3.3v5l-9-3.3Z" fill="#000" opacity=".18"/><path d="M9 0L0 3.3v5l9-3.3Z" fill="#000" opacity=".36"/><path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>
-<text x="9" y="203" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Current streak · 6d</text>
+<g transform="translate(296.00 152.70)" fill="#4ac26b"><path d="M-9 0l9 3.3 9-3.3v11l-9 3.3-9-3.3Z"/><path d="M-9 0l9 3.3v11l-9-3.3Z" fill="#000" opacity=".18"/><path d="M9 0L0 3.3v11l9-3.3Z" fill="#000" opacity=".36"/><path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>
+<text x="9" y="203" font-size="13" fill="#59636e" font-weight="400" text-anchor="start">Current streak · 5d</text>
 <text x="319" y="203" font-size="13" fill="#59636e" font-weight="400" text-anchor="end">Best in 12 mo · 7d</text>
 <path transform="translate(9 236)" d="M5 4L1 8L5 12M11 4L15 8L11 12M9 2L7 14" fill="none" stroke="#0969da" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="34" y="249" font-size="17" fill="#0969da" font-weight="600" text-anchor="start">Top languages</text>
