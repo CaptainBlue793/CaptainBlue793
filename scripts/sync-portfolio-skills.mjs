@@ -98,6 +98,14 @@ function icon(name, theme, accent) {
 }
 
 for (const [theme, palette] of Object.entries(themes)) {
+  const core = ['Python', 'TypeScript', 'PyTorch', 'LangGraph', 'FastAPI', 'Azure'];
+  const strip = core.map((name, i) => {
+    const center = 38 + i * 86;
+    return `<g transform="translate(${center} 0)"><g transform="translate(-15 3) scale(1.25)">${icon(name, theme, palette.text)}</g><text y="54" fill="${palette.text}" text-anchor="middle" font-size="14">${name}</text></g>`;
+  }).join('\n');
+  writeFileSync(resolve(root, `Icons/tech/core-${theme}.svg`),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="506" height="60" viewBox="0 0 506 60" font-family="Arial,Helvetica,sans-serif" role="img">\n<title>${core.join(', ')}</title>\n${strip}\n</svg>\n`);
+
   const height = layout.length * rowHeight - 9;
   let column = 0;
   const body = rows.map(({ title, items }) => {

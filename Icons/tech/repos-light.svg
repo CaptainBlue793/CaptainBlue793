@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="220" viewBox="0 0 342 220" role="img" aria-labelledby="title desc" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<title id="title">15 public repos</title><desc id="desc">22 stars. Primary languages by repository: Python (7), Jupyter Notebook (4), HTML (1), TypeScript (1).</desc>
+<rect x="1" y="1" width="335" height="208" rx="10" stroke="#d1d9e0" fill="none"/>
+<text x="22" y="34" text-anchor="start" fill="#1f2328" font-size="17" font-weight="600">15 public repos</text>
+<text x="314" y="34" text-anchor="end" fill="#59636e" font-size="14" font-weight="400">★  22 stars</text>
+<text x="22" y="65" text-anchor="start" fill="#59636e" font-size="14" font-weight="400">Primary language by repository</text>
+<rect x="22" y="79" width="156" height="9" rx="3" fill="#3572a5"/>
+<circle cx="27" cy="111" r="5" fill="#3572a5"/>
+<text x="42" y="116" text-anchor="start" fill="#1f2328" font-size="14" font-weight="400">Python</text>
+<text x="314" y="116" text-anchor="end" fill="#1f2328" font-size="14" font-weight="600">7</text>
+<rect x="180" y="79" width="89" height="9" rx="3" fill="#da5b0b"/>
+<circle cx="27" cy="134" r="5" fill="#da5b0b"/>
+<text x="42" y="139" text-anchor="start" fill="#1f2328" font-size="14" font-weight="400">Jupyter Notebook</text>
+<text x="314" y="139" text-anchor="end" fill="#1f2328" font-size="14" font-weight="600">4</text>
+<rect x="271" y="79" width="20" height="9" rx="3" fill="#36b49f"/>
+<circle cx="27" cy="157" r="5" fill="#36b49f"/>
+<text x="42" y="162" text-anchor="start" fill="#1f2328" font-size="14" font-weight="400">HTML</text>
+<text x="314" y="162" text-anchor="end" fill="#1f2328" font-size="14" font-weight="600">1</text>
+<rect x="293" y="79" width="21" height="9" rx="3" fill="#a371f7"/>
+<circle cx="27" cy="180" r="5" fill="#a371f7"/>
+<text x="42" y="185" text-anchor="start" fill="#1f2328" font-size="14" font-weight="400">TypeScript</text>
+<text x="314" y="185" text-anchor="end" fill="#1f2328" font-size="14" font-weight="600">1</text>
+</svg>

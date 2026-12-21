@@ -7,7 +7,8 @@ four rows of seven, with each category name centered above its icons.
 The 672 × 351 graphics use 36-unit logos and 12-unit captions.
 Category labels use Cascadia Mono Bold outlines, preserving the font on all
 devices without requiring an installed font. Technology captions retain Arial.
-All eight categories and 28 technologies are displayed.
+The README shows six tools in `core-dark.svg` or `core-light.svg`.
+Expanding **Full tech stack** reveals all eight categories and 28 technologies.
 Technology names remain in accessible labels, SVG
 titles/descriptions, and the README image's alternative text.
 All images are embedded locally; no icon service is needed to display them.
@@ -21,24 +22,31 @@ node scripts/sync-portfolio-skills.mjs
 
 An alternate portfolio path can be supplied as the first argument.
 The README uses relative URLs for the skills SVGs so it displays the version
-from the current commit. The wave footer URL remains pinned to a published commit.
+from the current commit.
 
 ## GitHub stats
 
 The daily `profile-stats.yml` workflow runs `python3 scripts/build-profile-stats.py`
-with the built-in GitHub token. It commits the two SVGs only when they change.
+with the built-in GitHub token. It commits changed activity and repository cards.
 Use the Actions tab to refresh manually. For a local preview, run the script
 with Python 3.10+ and an authenticated GitHub CLI. The contribution totals
 reflect the activity visible to the token, so check the public profile before
 publishing graphics generated with a personal account.
 
-The first row uses GitHub's past-year contribution calendar. Any day with
+The activity card uses GitHub's past-year contribution calendar. Any day with
 contributions counts as active. The longest run of consecutive active days
-in that window is the best streak. The repository count includes all owned
-public repositories. Stars and primary languages exclude forks. Each
+in that window is the longest streak. The repository and star counts cover
+all owned public repositories. Primary languages exclude forks. Each
 repository with a detected primary language counts once in the bar.
 If there are more than four languages, the remaining languages after the
 top three appear under Other.
+
+The tier uses the [GitHub Readme Stats formula](https://github.com/anuraghazra/github-readme-stats/blob/master/src/calculateRank.js)
+with its default [input periods](https://github.com/anuraghazra/github-readme-stats/blob/master/src/fetchers/stats.js).
+It combines past-year commits and reviews with lifetime pull requests and
+issues, current stars and followers. The displayed pull request count covers
+the past year only. The ring shows the weighted score. This community rating
+is independent of GitHub's achievements. See the [MIT license](../../scripts/GITHUB-README-STATS-LICENSE.txt).
 
 ## Asset sources
 
@@ -65,8 +73,7 @@ portfolio brand red; AWS and black Simple Icons marks adapt to the theme.
 - Category outlines: Microsoft Cascadia Mono, https://github.com/microsoft/cascadia-code.
   See `CASCADIA-MONO-LICENSE.txt`. The font file itself is not redistributed.
 - `wave-footer.svg` retains the original Capsule Render gradient and animations,
-  with 28 units of empty top space cropped. The README places it immediately
-  below the stats in the same paragraph. Original hosted markup is preserved
-  in a README comment. Source: https://github.com/kyechan99/capsule-render (MIT).
+  with 28 units of empty top space cropped. The asset is retained for reuse.
+  Source: https://github.com/kyechan99/capsule-render (MIT).
 
 Brand names and marks belong to their respective owners.
