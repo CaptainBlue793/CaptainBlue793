@@ -145,13 +145,6 @@ class Panel:
         self.items.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
                           f'rx="{radius}" fill="{fill}"/>')
 
-    def svg(self, title):
-        return "\n".join([
-            '<svg xmlns="http://www.w3.org/2000/svg" width="330" height="434" viewBox="0 0 330 434" '
-            'font-family="Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title desc">',
-            f'<title id="title">{title}</title><desc id="desc">{" · ".join(self.labels)}</desc>',
-            *self.items, "</svg>", ""
-        ])
 
 
 def overview(panel, user, repos):
@@ -182,8 +175,8 @@ def overview(panel, user, repos):
 
 
 def coding_habits(panel, commits):
-    panel.heading(249, "time", "Coding habits")
-    panel.text(9, 274, f"{len(commits)} recent public commits · IST", 13, panel.muted)
+    panel.heading(42, "time", "Coding habits")
+    panel.text(9, 67, f"{len(commits)} recent public commits · IST", 13, panel.muted)
     hourly = Counter(stamp.hour for stamp in commits)
     daily = Counter(stamp.weekday() for stamp in commits)
     peak = max(hourly.values(), default=1)
@@ -192,16 +185,16 @@ def coding_habits(panel, commits):
         x = 10 + 13 * hour
         height = max(2, round(58 * count / peak))
         shade = 0 if not count else (3 if count < peak else 4)
-        panel.rect(x, 353 - height, 8, height, panel.green[shade], 3)
+        panel.rect(x, 146 - height, 8, height, panel.green[shade], 3)
         if count == peak:
-            panel.text(x+4, 289, count, 11, panel.muted, "middle")
+            panel.text(x+4, 82, count, 11, panel.muted, "middle")
         if hour % 3 == 0 or hour == 23:
-            panel.text(x+4, 370, f"{hour:02}", 11, panel.muted, "middle")
+            panel.text(x+4, 163, f"{hour:02}", 11, panel.muted, "middle")
     for i, day in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
         x = 10 + i * 45
         height = max(2, round(21 * daily[i] / max(daily.values(), default=1)))
-        panel.rect(x, 406 - height, 36, height, panel.green[3 if daily[i] else 0])
-        panel.text(x+18, 423, day, 11, panel.muted, "middle")
+        panel.rect(x, 199 - height, 36, height, panel.green[3 if daily[i] else 0])
+        panel.text(x+18, 216, day, 11, panel.muted, "middle")
 
 
 def calendar(panel, weeks):
@@ -237,8 +230,8 @@ def languages(panel, repos):
     groups = primary_languages(originals)
     colors = {r["primaryLanguage"]["name"]: r["primaryLanguage"]["color"]
               for r in originals if r["primaryLanguage"]}
-    panel.heading(249, "code", "Top languages")
-    panel.text(9, 274, "By primary language of each repository", 13, panel.muted)
+    panel.heading(42, "code", "Top languages")
+    panel.text(9, 67, "By primary language of each repository", 13, panel.muted)
     total = sum(count for _, count in groups)
     offset = 0
     for i, (name, count) in enumerate(groups):
@@ -246,23 +239,39 @@ def languages(panel, repos):
         offset += count
         right = 9 + round(312 * offset / total)
         color = colors.get(name) or panel.muted
-        panel.rect(x, 294, max(1, right-x-2), 10, color, 3)
-        y = 332 + i * 29
+        panel.rect(x, 87, max(1, right-x-2), 10, color, 3)
+        y = 125 + i * 29
         panel.items.append(f'<circle cx="15" cy="{y-5}" r="5" fill="{color}"/>')
         panel.text(31, y, name)
         panel.text(318, y, f"{count / total:.1%}", 14, panel.muted, "end")
 
 
 def render(theme, user, repos, commits):
-    left, right = Panel(theme), Panel(theme)
-    overview(left, user, repos)
-    coding_habits(left, commits)
-    calendar(right, user["contributionsCollection"]["contributionCalendar"]["weeks"])
-    languages(right, repos)
-    return {
-        f"activity-{theme}.svg": left.svg("GitHub overview and coding habits"),
-        f"calendar-{theme}.svg": right.svg("Contributions and primary languages"),
+    panels = [Panel(theme) for _ in range(4)]
+    overview(panels[0], user, repos)
+    calendar(panels[1], user["contributionsCollection"]["contributionCalendar"]["weeks"])
+    coding_habits(panels[2], commits)
+    languages(panels[3], repos)
+    description = " · ".join(label for panel in panels for label in panel.labels)
+    layouts = {
+        "wide": (676, 448, [(0, 0), (346, 0), (0, 219), (346, 219)],
+                 "M0 220.5H676 M338.5 16V205 M338.5 236V432"),
+        "narrow": (330, 888, [(0, 0), (0, 222), (0, 444), (0, 666)],
+                   "M0 222.5H330 M0 444.5H330 M0 666.5H330"),
     }
+    graphics = {}
+    for layout, (width, height, positions, rules) in layouts.items():
+        svg = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" font-family="Segoe UI,Arial,sans-serif" '
+            'role="img" aria-labelledby="title desc">',
+            f'<title id="title">GitHub metrics</title><desc id="desc">{description}</desc>',
+            f'<path d="{rules}" stroke="{panels[0].rule}" fill="none" vector-effect="non-scaling-stroke"/>',
+        ]
+        for panel, (x, y) in zip(panels, positions):
+            svg.extend([f'<g transform="translate({x} {y})">', *panel.items, '</g>'])
+        graphics[f"stats-{layout}-{theme}.svg"] = "\n".join([*svg, "</svg>", ""])
+    return graphics
 
 
 if __name__ == "__main__":

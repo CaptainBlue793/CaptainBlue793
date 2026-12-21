@@ -1,10 +1,10 @@
 # Profile technology icons
 
-The README uses four pairs of `stack-*-light.svg` and `stack-*-dark.svg`
-graphics. Each 330 × 98 group contains a heading and seven logos. At desktop
-width the two columns line up with the metrics. Each group can wrap onto
-a separate line on a narrow screen. The README image titles list the tools
-on hover, and the alternative text identifies every group and technology.
+The README uses wide and narrow versions of the stack in light and dark
+themes. Each section uses the same 72.1% width as the five 14.42% letters
+in each row of the name. The narrow version places the groups in a single
+column at viewport widths of 960 px or less. The hover label and alternative
+text name all 28 technologies. The section divider uses the footer colors.
 
 Run `node scripts/sync-portfolio-skills.mjs` from this repository to refresh
 both themes from the sibling DevDen checkout with its dependencies installed.

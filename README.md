@@ -12,33 +12,21 @@
 </p> -->
 
 <p align="center">
+  <img src="Icons/section-divider.svg" width="72.1%" height="2" alt=""><br>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-languages-dark.svg">
-    <img src="Icons/tech/stack-languages-light.svg" title="Python · Java · C++ · TypeScript · SQL · Git · Jupyter" alt="Languages &amp; tools: Python, Java, C++, TypeScript, SQL, Git, Jupyter">
-  </picture>
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="Icons/tech/stack-narrow-dark.svg">
+    <source media="(max-width: 960px)" srcset="Icons/tech/stack-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-wide-dark.svg">
+    <img src="Icons/tech/stack-wide-light.svg" width="72.1%" title="Languages &amp; tools: Python, Java, C++, TypeScript, SQL, Git, Jupyter. Machine learning: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Data &amp; agents: Snowflake, Oracle, MySQL, ChromaDB, LangGraph, LangChain, Ollama. Web &amp; cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure" alt="Languages &amp; tools: Python, Java, C++, TypeScript, SQL, Git, Jupyter. Machine learning: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Data &amp; agents: Snowflake, Oracle, MySQL, ChromaDB, LangGraph, LangChain, Ollama. Web &amp; cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure">
+  </picture><br>
+  <img src="Icons/section-divider.svg" width="72.1%" height="2" alt=""><br>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-ml-dark.svg">
-    <img src="Icons/tech/stack-ml-light.svg" title="PyTorch · TensorFlow · scikit-learn · OpenCV · spaCy · NLTK · NVIDIA CUDA" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA">
-  </picture>
-  <br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-data-dark.svg">
-    <img src="Icons/tech/stack-data-light.svg" title="Snowflake · Oracle · MySQL · ChromaDB · LangGraph · LangChain · Ollama" alt="Data &amp; agents: Snowflake, Oracle, MySQL, ChromaDB, LangGraph, LangChain, Ollama">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-web-dark.svg">
-    <img src="Icons/tech/stack-web-light.svg" title="Angular · Streamlit · FastAPI · REST APIs · GraphQL · AWS · Azure" alt="Web &amp; cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure">
-  </picture>
-  <br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/metrics/activity-dark.svg">
-    <img src="Icons/metrics/activity-light.svg" alt="GitHub overview, GitHub Readme Stats tier and recent public commits by hour and weekday in IST">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/metrics/calendar-dark.svg">
-    <img src="Icons/metrics/calendar-light.svg" alt="26-week contribution calendar, streaks and primary languages by public repository">
-  </picture>
-  <br>
+    <source media="(max-width: 960px) and (prefers-color-scheme: dark)" srcset="Icons/metrics/stats-narrow-dark.svg">
+    <source media="(max-width: 960px)" srcset="Icons/metrics/stats-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/metrics/stats-wide-dark.svg">
+    <img src="Icons/metrics/stats-wide-light.svg" width="72.1%" title="GitHub activity and languages" alt="GitHub overview, README Stats tier, 26-week contribution calendar, streaks, commit times in IST and primary languages by public repository.">
+  </picture><br>
+  <img src="Icons/section-divider.svg" width="72.1%" height="2" alt=""><br>
   <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/d16f959ebd01692e972ba77c5727c3d6e233cb22/Icons/tech/wave-footer.svg" width="72.1%" alt="Decorative wave footer">
 </p>
 

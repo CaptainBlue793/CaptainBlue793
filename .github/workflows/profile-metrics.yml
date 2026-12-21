@@ -19,7 +19,7 @@ jobs:
         run: python3 scripts/profile_metrics.py
       - name: Update changed graphics
         run: |
-          git add Icons/metrics/{activity,calendar}-{light,dark}.svg
+          git add Icons/metrics/stats-{wide,narrow}-{light,dark}.svg
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update profile metrics"
           git push

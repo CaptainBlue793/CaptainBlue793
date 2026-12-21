@@ -1,8 +1,8 @@
 # Profile metrics
 
-The two panels sit between the original skill graphic and the wave footer.
-Each is 330 px wide and scales down independently. GitHub can wrap them onto
-separate lines when space is limited. Both panels have transparent backgrounds.
+The README scales the metrics to the animated header's width of 72.1%.
+The wide layout shares the tech stack's two columns. The narrow layout
+uses a single column at viewport widths of 960 px or less.
 
 ## Refresh
 
