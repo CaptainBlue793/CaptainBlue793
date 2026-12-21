@@ -96,32 +96,41 @@ for (const group of groups) {
   if (group.items.length !== 7) throw new Error(`Check the seven logos for ${group.title}`);
 }
 
+// Embed the gradient so the rules don't each occupy a separate README line.
+const divider = readFileSync(resolve(root, 'Icons/section-divider.svg'), 'utf8')
+  .replace('<svg ', '<svg id="divider" ');
+
 for (const [theme, palette] of Object.entries(themes)) {
   const rule = theme === 'dark' ? '#30363d' : '#d0d7de';
   const description = groups.map(g => `${g.title}: ${g.items.join(', ')}`).join('. ');
-  const panels = groups.map(group => {
-    const logos = group.items.map((name, index) => {
-      const x = 10 + index * 46;
-      return `<g transform="translate(${x} 55) scale(1.25)" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
+  for (const layout of ['wide', 'narrow']) {
+    // Both layouts keep the four groups in a 2 x 2 grid.
+    const narrow = layout === 'narrow';
+    const width = narrow ? 480 : 676;
+    const rowHeight = narrow ? 74 : 68;
+    const height = rowHeight * 2;
+    const columnStep = width / 2 + 8;
+    const iconStep = narrow ? 31 : 46;
+    const panels = groups.map((group, i) => {
+      const x = (i % 2) * columnStep;
+      const y = Math.floor(i / 2) * rowHeight;
+      const logos = group.items.map((name, index) => {
+        const left = 10 + index * iconStep;
+        return `<g transform="translate(${left} ${narrow ? 36 : 32})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
+      });
+      return `<g transform="translate(${x} ${y})">
+<path transform="translate(9 ${narrow ? 11 : 8})" d="${group.path}" fill="none" stroke="${palette.blue}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="${narrow ? 24 : 21}" fill="${palette.blue}" font-size="${narrow ? 18 : 15}" font-weight="600">${escape(group.title)}</text>
+${logos.join('\n')}
+</g>`;
     });
-    return `<path transform="translate(9 20)" d="${group.path}" fill="none" stroke="${palette.blue}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="33" fill="${palette.blue}" font-size="17" font-weight="600">${escape(group.title)}</text>
-${logos.join('\n')}`;
-  });
-
-  for (const [layout, columns] of [['wide', 2], ['narrow', 1]]) {
-    const width = columns === 2 ? 676 : 330;
-    const height = 106 * panels.length / columns;
-    const positions = panels.map((panel, i) =>
-      `<g transform="translate(${(i % columns) * 346} ${Math.floor(i / columns) * 106})">${panel}</g>`);
-    const rules = columns === 2
-      ? 'M0 106.5H676 M338.5 12V94 M338.5 118V200'
-      : 'M0 106.5H330 M0 212.5H330 M0 318.5H330';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
 <title id="title">Tech stack</title>
 <desc id="desc">${escape(description)}</desc>
-<path d="${rules}" stroke="${rule}" fill="none" vector-effect="non-scaling-stroke"/>
-${positions.join('\n')}
+${divider}
+<use href="#divider" y="${height - 2}"/>
+<path d="M0 ${rowHeight + 0.5}H${width} M${width/2 + 0.5} 8V${height - 8}" stroke="${rule}" fill="none" vector-effect="non-scaling-stroke"/>
+${panels.join('\n')}
 </svg>
 `;
     writeFileSync(resolve(root, `Icons/tech/stack-${layout}-${theme}.svg`), svg);

@@ -2,9 +2,10 @@
 
 The README uses wide and narrow versions of the stack in light and dark
 themes. Each section uses the same 72.1% width as the five 14.42% letters
-in each row of the name. The narrow version places the groups in a single
-column at viewport widths of 960 px or less. The hover label and alternative
-text name all 28 technologies. The section divider uses the footer colors.
+in each row of the name. Both versions keep a 2 × 2 grid.
+At 680 px and below, the icons sit closer together and the headings occupy
+more of each column. The hover label and alternative
+text name all 28 technologies. The SVGs include the gradient dividers.
 
 Run `node scripts/sync-portfolio-skills.mjs` from this repository to refresh
 both themes from the sibling DevDen checkout with its dependencies installed.
@@ -37,6 +38,6 @@ Dark mode uses lighter blues for Java, MySQL, C++ and TypeScript.
 - Category outlines: Microsoft Cascadia Mono, https://github.com/microsoft/cascadia-code.
   See `CASCADIA-MONO-LICENSE.txt`. The font file itself is not redistributed.
 - `wave-footer.svg` retains the original Capsule Render gradient and animations,
-  with 28 units of empty top space cropped. Source: https://github.com/kyechan99/capsule-render (MIT).
+  with a shallower profile and a gradient rule above the wave. Source: https://github.com/kyechan99/capsule-render (MIT).
 
 Brand names and marks belong to their respective owners.

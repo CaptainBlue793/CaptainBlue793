@@ -127,31 +127,30 @@ class Panel:
         self.items = []
         self.labels = []
 
-    def text(self, x, y, label, size=14, color=None, anchor="start", bold=False):
+    def text(self, x, y, label, size=13, color=None, anchor="start", bold=False):
         label = escape(str(label))
         self.labels.append(label)
         self.items.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color or self.ink}" '
                           f'font-weight="{600 if bold else 400}" text-anchor="{anchor}">{label}</text>')
 
     def icon(self, x, y, key, color):
-        self.items.append(f'<path transform="translate({x} {y-13})" d="{ICONS[key]}" fill="none" '
+        self.items.append(f'<path transform="translate({x} {y-12}) scale(.875)" d="{ICONS[key]}" fill="none" '
                           f'stroke="{color}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>')
 
     def heading(self, y, icon, label):
         self.icon(9, y, icon, self.blue)
-        self.text(34, y, label, 17, self.blue, bold=True)
+        self.text(32, y, label, 15, self.blue, bold=True)
 
     def rect(self, x, y, width, height, fill, radius=2):
         self.items.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
                           f'rx="{radius}" fill="{fill}"/>')
 
 
-
 def overview(panel, user, repos):
     stars = sum(repo["stargazerCount"] for repo in repos)
     year = user["contributionsCollection"]
     tier, score = readme_rank(user, stars)
-    panel.heading(42, "overview", "GitHub overview")
+    panel.heading(22, "overview", "GitHub overview")
     rows = [
         ("repos", len(repos), "public repositories"),
         ("stars", stars, "stars received"),
@@ -161,45 +160,45 @@ def overview(panel, user, repos):
         ("activity", year["contributionCalendar"]["totalContributions"], "contributions · 12 mo"),
     ]
     for i, (symbol, value, label) in enumerate(rows):
-        y = 73 + i * 26
+        y = 45 + i * 19
         panel.icon(9, y, symbol, panel.muted)
-        panel.text(34, y, f"{value:,} {label}", color=panel.ink)
+        panel.text(32, y, f"{value:,} {label}", color=panel.ink)
     panel.items.extend([
-        f'<circle cx="256" cy="112" r="37" stroke="{panel.rule}" stroke-width="6" fill="none"/>',
-        f'<circle cx="256" cy="112" r="37" stroke="{panel.green[3]}" stroke-width="6" fill="none" '
+        f'<circle cx="256" cy="75" r="29" stroke="{panel.rule}" stroke-width="5" fill="none"/>',
+        f'<circle cx="256" cy="75" r="29" stroke="{panel.green[3]}" stroke-width="5" fill="none" '
         f'pathLength="100" stroke-dasharray="{score * 100:.2f} 100" stroke-linecap="round" '
-        'transform="rotate(-90 256 112)"/>',
+        'transform="rotate(-90 256 75)"/>',
     ])
-    panel.text(256, 122, tier, 30, panel.ink, "middle", True)
-    panel.text(256, 176, "README Stats tier", 13, panel.muted, "middle")
+    panel.text(256, 84, tier, 26, panel.ink, "middle", True)
+    panel.text(256, 127, "README Stats tier", 12, panel.muted, "middle")
 
 
 def coding_habits(panel, commits):
-    panel.heading(42, "time", "Coding habits")
-    panel.text(9, 67, f"{len(commits)} recent public commits · IST", 13, panel.muted)
+    panel.heading(22, "time", "Coding habits")
+    panel.text(319, 22, f"Last {len(commits)} commits · IST", 12, panel.muted, "end")
     hourly = Counter(stamp.hour for stamp in commits)
     daily = Counter(stamp.weekday() for stamp in commits)
     peak = max(hourly.values(), default=1)
     for hour in range(24):
         count = hourly[hour]
         x = 10 + 13 * hour
-        height = max(2, round(58 * count / peak))
+        height = max(2, round(39 * count / peak))
         shade = 0 if not count else (3 if count < peak else 4)
-        panel.rect(x, 146 - height, 8, height, panel.green[shade], 3)
+        panel.rect(x, 85 - height, 8, height, panel.green[shade], 3)
         if count == peak:
-            panel.text(x+4, 82, count, 11, panel.muted, "middle")
+            panel.text(x+4, 40, count, 11, panel.muted, "middle")
         if hour % 3 == 0 or hour == 23:
-            panel.text(x+4, 163, f"{hour:02}", 11, panel.muted, "middle")
+            panel.text(x+4, 99, f"{hour:02}", 11, panel.muted, "middle")
     for i, day in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
         x = 10 + i * 45
-        height = max(2, round(21 * daily[i] / max(daily.values(), default=1)))
-        panel.rect(x, 199 - height, 36, height, panel.green[3 if daily[i] else 0])
-        panel.text(x+18, 216, day, 11, panel.muted, "middle")
+        height = max(2, round(18 * daily[i] / max(daily.values(), default=1)))
+        panel.rect(x, 126 - height, 36, height, panel.green[3 if daily[i] else 0])
+        panel.text(x+18, 140, day, 11, panel.muted, "middle")
 
 
 def calendar(panel, weeks):
-    panel.heading(42, "calendar", "Contribution calendar")
-    panel.text(320, 42, "26 weeks", 12, panel.muted, "end")
+    panel.heading(22, "calendar", "Contribution calendar")
+    panel.text(320, 22, "26 weeks", 12, panel.muted, "end")
     days = [day for week in weeks for day in week["contributionDays"]]
     current, best = streaks(days)
     recent = weeks[-26:]
@@ -209,20 +208,20 @@ def calendar(panel, weeks):
         for day in week["contributionDays"]:
             d, count = day["weekday"], day["contributionCount"]
             x = 74 + (w - d) * 9.25
-            y = 74 + (w + d) * 3.45
+            y = 58 + (w + d) * 2.15
             ratio = sqrt(count / max(1, peak))
-            height = 1 + round(38 * ratio)
+            height = 1 + round(24 * ratio)
             level = 0 if not count else min(4, 1 + int(4 * ratio))
             color = panel.green[level]
             panel.items.append(
                 f'<g transform="translate({x:.2f} {y-height:.2f})" fill="{color}">'
-                f'<path d="M-9 0l9 3.3 9-3.3v{height}l-9 3.3-9-3.3Z"/>'
-                f'<path d="M-9 0l9 3.3v{height}l-9-3.3Z" fill="#000" opacity=".18"/>'
-                f'<path d="M9 0L0 3.3v{height}l9-3.3Z" fill="#000" opacity=".36"/>'
-                '<path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>'
+                f'<path d="M-9 0l9 2.05 9-2.05v{height}l-9 2.05-9-2.05Z"/>'
+                f'<path d="M-9 0l9 2.05v{height}l-9-2.05Z" fill="#000" opacity=".18"/>'
+                f'<path d="M9 0L0 2.05v{height}l9-2.05Z" fill="#000" opacity=".36"/>'
+                '<path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>'
             )
-    panel.text(9, 203, f"Current streak · {current}d", 13, panel.muted)
-    panel.text(319, 203, f"Best in 12 mo · {best}d", 13, panel.muted, "end")
+    panel.text(9, 142, f"Current streak · {current}d", 12, panel.muted)
+    panel.text(319, 142, f"Best in 12 mo · {best}d", 12, panel.muted, "end")
 
 
 def languages(panel, repos):
@@ -230,8 +229,8 @@ def languages(panel, repos):
     groups = primary_languages(originals)
     colors = {r["primaryLanguage"]["name"]: r["primaryLanguage"]["color"]
               for r in originals if r["primaryLanguage"]}
-    panel.heading(42, "code", "Top languages")
-    panel.text(9, 67, "By primary language of each repository", 13, panel.muted)
+    panel.heading(22, "code", "Top languages")
+    panel.text(319, 22, "By repository", 12, panel.muted, "end")
     total = sum(count for _, count in groups)
     offset = 0
     for i, (name, count) in enumerate(groups):
@@ -239,11 +238,11 @@ def languages(panel, repos):
         offset += count
         right = 9 + round(312 * offset / total)
         color = colors.get(name) or panel.muted
-        panel.rect(x, 87, max(1, right-x-2), 10, color, 3)
-        y = 125 + i * 29
+        panel.rect(x, 39, max(1, right-x-2), 8, color, 3)
+        y = 69 + i * 23
         panel.items.append(f'<circle cx="15" cy="{y-5}" r="5" fill="{color}"/>')
         panel.text(31, y, name)
-        panel.text(318, y, f"{count / total:.1%}", 14, panel.muted, "end")
+        panel.text(318, y, f"{count / total:.1%}", 13, panel.muted, "end")
 
 
 def render(theme, user, repos, commits):
@@ -254,10 +253,10 @@ def render(theme, user, repos, commits):
     languages(panels[3], repos)
     description = " · ".join(label for panel in panels for label in panel.labels)
     layouts = {
-        "wide": (676, 448, [(0, 0), (346, 0), (0, 219), (346, 219)],
-                 "M0 220.5H676 M338.5 16V205 M338.5 236V432"),
-        "narrow": (330, 888, [(0, 0), (0, 222), (0, 444), (0, 666)],
-                   "M0 222.5H330 M0 444.5H330 M0 666.5H330"),
+        "wide": (676, 308, [(0, 0), (346, 0), (0, 154), (346, 154)],
+                 "M0 154.5H676 M338.5 8V300"),
+        "narrow": (330, 616, [(0, 0), (0, 154), (0, 308), (0, 462)],
+                   "M0 154.5H330 M0 308.5H330 M0 462.5H330"),
     }
     graphics = {}
     for layout, (width, height, positions, rules) in layouts.items():

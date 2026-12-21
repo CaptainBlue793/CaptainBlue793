@@ -2,7 +2,7 @@
 
 The README scales the metrics to the animated header's width of 72.1%.
 The wide layout shares the tech stack's two columns. The narrow layout
-uses a single column at viewport widths of 960 px or less.
+uses a single column at viewport widths of 680 px or less.
 
 ## Refresh
 
