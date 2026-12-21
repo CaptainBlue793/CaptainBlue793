@@ -18,6 +18,11 @@
     <img src="Icons/tech/skills-light.svg" width="72.1%" alt="Languages: Python, Java, C++, TypeScript, SQL. Databases: Snowflake, Oracle, MySQL, ChromaDB. AI/ML: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama. Frontend: Angular, Streamlit. APIs: FastAPI, REST APIs, GraphQL. Deployment: AWS, Azure. Tools: Git, Jupyter.">
   </picture>
   <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stats-dark.svg">
+    <img src="Icons/tech/stats-light.svg" width="72.1%" alt="GitHub stats for CaptainBlue793. Contributions, commits, pull requests, active days and longest streak over the past year, plus public repositories, stars and primary languages.">
+  </picture>
+  <br>
   <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/d16f959ebd01692e972ba77c5727c3d6e233cb22/Icons/tech/wave-footer.svg" width="72.1%" alt="Decorative wave footer">
 </p>
 

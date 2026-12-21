@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="208" viewBox="0 0 672 208" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">GitHub stats for CaptainBlue793</title>
+<desc id="desc">Past year: 2114 contributions, 2083 commits, 23 pull requests, 55 active days, 7d best streak. 15 public repos · 22 stars. Primary languages by non-fork repository: Python (7), Jupyter Notebook (4), HTML (1), TypeScript (1).</desc>
+<path d="M10 15H662" stroke="#343d48"/>
+<text x="10" y="43" text-anchor="start" fill="#f0f6fc" font-size="16" font-weight="700">GITHUB STATS</text>
+<text x="662" y="43" text-anchor="end" fill="#b6c2cf" font-size="14" font-weight="400">Past year</text>
+<text x="76" y="83" text-anchor="middle" fill="#f0f6fc" font-size="29" font-weight="700">2,114</text>
+<text x="76" y="104" text-anchor="middle" fill="#b6c2cf" font-size="14" font-weight="400">Contributions</text>
+<text x="206" y="83" text-anchor="middle" fill="#f0f6fc" font-size="29" font-weight="700">2,083</text>
+<text x="206" y="104" text-anchor="middle" fill="#b6c2cf" font-size="14" font-weight="400">Commits</text>
+<text x="336" y="83" text-anchor="middle" fill="#f0f6fc" font-size="29" font-weight="700">23</text>
+<text x="336" y="104" text-anchor="middle" fill="#b6c2cf" font-size="14" font-weight="400">Pull requests</text>
+<text x="466" y="83" text-anchor="middle" fill="#f0f6fc" font-size="29" font-weight="700">55</text>
+<text x="466" y="104" text-anchor="middle" fill="#b6c2cf" font-size="14" font-weight="400">Active days</text>
+<text x="596" y="83" text-anchor="middle" fill="#f0f6fc" font-size="29" font-weight="700">7d</text>
+<text x="596" y="104" text-anchor="middle" fill="#b6c2cf" font-size="14" font-weight="400">Best streak</text>
+<path d="M10 122H662" stroke="#343d48"/>
+<text x="10" y="148" text-anchor="start" fill="#f0f6fc" font-size="14" font-weight="700">PRIMARY LANGUAGES</text>
+<text x="662" y="148" text-anchor="end" fill="#b6c2cf" font-size="14" font-weight="400">15 public repos · 22 stars</text>
+<rect x="10" y="161" width="349" height="9" rx="3" fill="#a68aff"/>
+<circle cx="15" cy="190" r="5" fill="#a68aff"/>
+<text x="27" y="195" text-anchor="start" fill="#b6c2cf" font-size="14" font-weight="400">Python · 7</text>
+<rect x="361" y="161" width="199" height="9" rx="3" fill="#53b9ff"/>
+<circle cx="176" cy="190" r="5" fill="#53b9ff"/>
+<text x="188" y="195" text-anchor="start" fill="#b6c2cf" font-size="14" font-weight="400">Jupyter Notebook · 4</text>
+<rect x="562" y="161" width="48" height="9" rx="3" fill="#33d6bc"/>
+<circle cx="407" cy="190" r="5" fill="#33d6bc"/>
+<text x="419" y="195" text-anchor="start" fill="#b6c2cf" font-size="14" font-weight="400">HTML · 1</text>
+<rect x="612" y="161" width="48" height="9" rx="3" fill="#f58cd5"/>
+<circle cx="554" cy="190" r="5" fill="#f58cd5"/>
+<text x="566" y="195" text-anchor="start" fill="#b6c2cf" font-size="14" font-weight="400">TypeScript · 1</text>
+</svg>

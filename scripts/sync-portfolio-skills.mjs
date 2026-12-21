@@ -6,15 +6,15 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const portfolio = resolve(process.argv[2] ?? resolve(root, '../Portfolio'));
+const portfolio = resolve(process.argv[2] ?? resolve(root, '../DevDen'));
 const require = createRequire(resolve(portfolio, 'package.json'));
 const icons = require('simple-icons');
 const content = readFileSync(resolve(portfolio, 'src/content.ts'), 'utf8');
 const section = content.split("id: 'skills',")[1]?.split("id: 'work',")[0];
 if (!section) throw new Error('Cannot locate the portfolio Skills section.');
-const rows = [...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
+const categories = [...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
   .map(([, title, description]) => ({ title, items: description.split(' · ') }));
-if (!rows.length) throw new Error('No portfolio skills found.');
+if (!categories.length) throw new Error('No portfolio skills found.');
 // Keep profile-specific edits when refreshing from the portfolio.
 const categoryLabels = {
   'Programming Languages': 'Languages',
@@ -22,17 +22,25 @@ const categoryLabels = {
   'Web Interfaces': 'Frontend',
   Development: 'Tools',
 };
-for (const row of rows) {
-  row.title = categoryLabels[row.title] ?? row.title;
-  row.items = row.items.filter(name => !['GitHub', 'JavaScript', 'React'].includes(name));
-  if (row.title === 'Cloud' || row.title === 'Deployment') {
-    row.title = 'Deployment';
+const layout = [
+  ['Languages', 'Tools'],
+  ['AI/ML'],
+  ['Databases', 'Agents'],
+  ['Frontend', 'APIs', 'Deployment'],
+];
+const rows = layout.flat().map(title => {
+  const row = categories.find(c => (categoryLabels[c.title] ?? c.title) === title ||
+    (title === 'Deployment' && c.title === 'Cloud'));
+  if (!row) throw new Error(`Missing portfolio category: ${title}`);
+  row.title = title;
+  if (title === 'Deployment') {
     row.items = row.items.map(name => name.replace(/^(AWS|Azure)\s*\(.*\)$/, '$1'));
     if (!row.items.includes('Azure')) {
       row.items.push('Azure');
     }
   }
-}
+  return row;
+});
 
 const assets = {
   Python: 'python.svg', Java: 'java.svg', Oracle: 'oracle.svg', MySQL: 'mysql.svg',
@@ -48,17 +56,19 @@ const simple = {
   GraphQL: 'siGraphql', Git: 'siGit',
 };
 const themes = {
-  dark: { text: '#F0F6FC', caption: '#c2c2c2', ink: '#ffffff' },
-  light: { text: '#24292F', caption: '#536171', ink: '#181717' },
+  dark: { text: '#F0F6FC', caption: '#c9d1d9', ink: '#ffffff', rule: '#343d48' },
+  light: { text: '#24292F', caption: '#475462', ink: '#181717', rule: '#d0d7de' },
 };
+for (const row of rows) {
+  row.items = row.items.filter(name => assets[name] || simple[name] || ['Azure', 'SQL', 'REST APIs'].includes(name));
+}
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const canvasWidth = 676.6;
-const iconSize = 48;
-const iconStep = 60;
-const rowHeight = 80;
-const rightPadding = 12;
+const canvasWidth = 672;
+const iconSize = 36;
+const iconStep = canvasWidth / 7;
+const rowHeight = 90;
 const categoryFont = JSON.parse(readFileSync(resolve(root, 'Icons/tech/cascadia-category-labels.json'), 'utf8'));
-const categoryScale = 15 / categoryFont.unitsPerEm;
+const categoryScale = 14 / categoryFont.unitsPerEm;
 function icon(name, theme, accent) {
   const key = name.startsWith('AWS') ? 'AWS' : name.startsWith('Azure') ? 'Azure' : name;
   if (key === 'Azure') return readFileSync(resolve(root, 'Icons/tech/azure.svg'), 'utf8');
@@ -88,25 +98,31 @@ function icon(name, theme, accent) {
 }
 
 for (const [theme, palette] of Object.entries(themes)) {
-  let height = 0;
+  const height = layout.length * rowHeight - 9;
+  let column = 0;
   const body = rows.map(({ title, items }) => {
-    const top = height;
-    height += rowHeight;
-    const start = canvasWidth - rightPadding - iconSize - (items.length - 1) * iconStep;
+    const line = layout.findIndex(group => group.includes(title));
+    const top = line * rowHeight;
+    const start = column * iconStep;
+    column += items.length;
+    if (layout[line].at(-1) === title) {
+      if (column !== 7) throw new Error(`Expected seven skills on line ${line + 1}, found ${column}`);
+      column = 0;
+    }
     const technologies = items.map((name, itemIndex) => {
-      const x = (start + itemIndex * iconStep).toFixed(1);
-      const center = (Number(x) + iconSize / 2).toFixed(1);
-      const lines = name === 'NVIDIA CUDA' ? ['NVIDIA', 'CUDA'] : [name];
-      const caption = lines.map((line, lineIndex) => `<tspan x="${center}" y="${top + 64 + lineIndex * 10}">${escape(line)}</tspan>`).join('');
-      return `<g aria-label="${escape(name)}"><title>${escape(name)}</title><g transform="translate(${x} ${top + 6}) scale(${iconSize / 24})">${icon(name, theme, palette.text)}</g><text fill="${palette.caption}" font-size="10" text-anchor="middle">${caption}</text></g>`;
+      const center = start + (itemIndex + 0.5) * iconStep;
+      const x = center - iconSize / 2;
+      return `<g aria-label="${escape(name)}"><title>${escape(name)}</title><g transform="translate(${x} ${top + 24}) scale(${iconSize / 24})">${icon(name, theme, palette.text)}</g><text x="${center}" y="${top + 76}" fill="${palette.caption}" font-size="12" text-anchor="middle">${escape(name)}</text></g>`;
     }).join('\n');
     const category = categoryFont.labels[title];
     if (!category) throw new Error(`Missing Cascadia Mono category label: ${title}`);
-    return `<g data-category="${escape(title)}"><path data-font="Cascadia Mono" aria-label="${escape(title.toUpperCase())}" d="${category.path}" transform="translate(0 ${top + 36}) scale(${categoryScale} -${categoryScale})" fill="${palette.text}"><title>${escape(title.toUpperCase())}</title></path>\n${technologies}</g>`;
+    const end = start + items.length * iconStep;
+    const middle = (start + end) / 2;
+    const halfLabel = title.length * 4.4;
+    const rules = `M${start + 10} ${top + 9}H${middle - halfLabel - 10}M${middle + halfLabel + 10} ${top + 9}H${end - 10}`;
+    return `<g data-category="${escape(title)}"><path d="${rules}" stroke="${palette.rule}"/><path data-font="Cascadia Mono" aria-label="${escape(title.toUpperCase())}" d="${category.path}" transform="translate(${middle - halfLabel} ${top + 14}) scale(${categoryScale} -${categoryScale})" fill="${palette.text}"><title>${escape(title.toUpperCase())}</title></path>\n${technologies}</g>`;
   }).join('\n');
   const description = rows.map(row => `${row.title}: ${row.items.join(', ')}`).join('; ');
-  // Keep four units below the final caption instead of a whole row's padding.
-  height -= 12;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasWidth}" height="${height}" viewBox="0 0 ${canvasWidth} ${height}" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">\n<title id="title">Palak Deb Patra — Skills</title>\n<desc id="desc">${escape(description)}</desc>\n${body}\n</svg>\n`;
   writeFileSync(resolve(root, `Icons/tech/skills-${theme}.svg`), svg);
 }
