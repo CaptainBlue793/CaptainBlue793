@@ -6,33 +6,32 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const portfolio = resolve(process.argv[2] ?? resolve(root, '../Portfolio'));
+const portfolio = resolve(process.argv[2] ?? resolve(root, '../DevDen'));
 const require = createRequire(resolve(portfolio, 'package.json'));
 const icons = require('simple-icons');
 const content = readFileSync(resolve(portfolio, 'src/content.ts'), 'utf8');
 const section = content.split("id: 'skills',")[1]?.split("id: 'work',")[0];
 if (!section) throw new Error('Cannot locate the portfolio Skills section.');
-const rows = [...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
-  .map(([, title, description]) => ({ title, items: description.split(' · ') }));
-if (!rows.length) throw new Error('No portfolio skills found.');
-// Keep profile-specific edits when refreshing from the portfolio.
-const categoryLabels = {
-  'Programming Languages': 'Languages',
-  'Agent Systems': 'Agents',
-  'Web Interfaces': 'Frontend',
-  Development: 'Tools',
-};
-for (const row of rows) {
-  row.title = categoryLabels[row.title] ?? row.title;
-  row.items = row.items.filter(name => !['GitHub', 'JavaScript', 'React'].includes(name));
-  if (row.title === 'Cloud' || row.title === 'Deployment') {
-    row.title = 'Deployment';
-    row.items = row.items.map(name => name.replace(/^(AWS|Azure)\s*\(.*\)$/, '$1'));
-    if (!row.items.includes('Azure')) {
-      row.items.push('Azure');
-    }
-  }
-}
+const categories = new Map([...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
+  .map(([, title, description]) => [title, description.split(' · ')]));
+const groups = [
+  {
+    id: 'languages', title: 'Languages & tools', categories: ['Programming Languages', 'Development'],
+    path: 'M2 3h12v10H2zM5 6l2 2-2 2m4 0h2.5',
+  },
+  {
+    id: 'ml', title: 'Machine learning', categories: ['AI/ML'],
+    path: 'M4 4h8v8H4zM6.5 6.5h3v3h-3zM6 1v3m4-3v3m-4 8v3m4-3v3M1 6h3m-3 4h3m8-4h3m-3 4h3',
+  },
+  {
+    id: 'data', title: 'Data & agents', categories: ['Databases', 'Agent Systems'],
+    path: 'M2 4a6 2.5 0 1 0 12 0 6 2.5 0 1 0-12 0v8a6 2.5 0 0 0 12 0V4M2 8a6 2.5 0 0 0 12 0',
+  },
+  {
+    id: 'web', title: 'Web & cloud', categories: ['Web Interfaces', 'APIs', 'Cloud'],
+    path: 'M4.5 13A3.5 3.5 0 0 1 4 6a4.5 4.5 0 0 1 8.8 1.1A3 3 0 0 1 12 13Z',
+  },
+];
 
 const assets = {
   Python: 'python.svg', Java: 'java.svg', Oracle: 'oracle.svg', MySQL: 'mysql.svg',
@@ -48,17 +47,10 @@ const simple = {
   GraphQL: 'siGraphql', Git: 'siGit',
 };
 const themes = {
-  dark: { text: '#F0F6FC', caption: '#c2c2c2', ink: '#ffffff' },
-  light: { text: '#24292F', caption: '#536171', ink: '#181717' },
+  dark: { text: '#F0F6FC', blue: '#58a6ff', ink: '#ffffff' },
+  light: { text: '#24292F', blue: '#0969da', ink: '#181717' },
 };
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const canvasWidth = 676.6;
-const iconSize = 48;
-const iconStep = 60;
-const rowHeight = 80;
-const rightPadding = 12;
-const categoryFont = JSON.parse(readFileSync(resolve(root, 'Icons/tech/cascadia-category-labels.json'), 'utf8'));
-const categoryScale = 15 / categoryFont.unitsPerEm;
 function icon(name, theme, accent) {
   const key = name.startsWith('AWS') ? 'AWS' : name.startsWith('Azure') ? 'Azure' : name;
   if (key === 'Azure') return readFileSync(resolve(root, 'Icons/tech/azure.svg'), 'utf8');
@@ -70,14 +62,20 @@ function icon(name, theme, accent) {
       return `${background}<image width="24" height="24" href="data:image/png;base64,${data.toString('base64')}"/>`;
     }
     // Nest the original vector geometry so proportions and gradients are retained.
-    return data.toString('utf8').replace(/<\?xml[^>]*\?>/g, '').replace(/<svg\b([^>]*)>/, (_, attributes) => {
+    let svg = data.toString('utf8').replace(/<\?xml[^>]*\?>/g, '').replace(/<svg\b([^>]*)>/, (_, attributes) => {
       const resized = attributes.replace(/\s(?:width|height)="[^"]*"/g, '');
       return `<svg${resized} width="24" height="24">`;
-    }).replaceAll(key === 'Oracle' ? '#100f0e' : '__unused__', '#C74634');
+    });
+    if (key === 'Oracle') svg = svg.replaceAll('#100f0e', '#C74634');
+    if (theme === 'dark' && key === 'MySQL') svg = svg.replaceAll('#00618A', '#63bde6');
+    if (theme === 'dark' && key === 'Java') svg = svg.replaceAll('#0074BD', '#58b5ed');
+    return svg;
   }
   const brand = icons[simple[key]];
   if (brand) {
-    const fill = ['000000', '181717', '0F0F11'].includes(brand.hex) ? themes[theme].ink : `#${brand.hex}`;
+    const darkBlue = { 'C++': '#51a9e2', TypeScript: '#539de4' };
+    const fill = (theme === 'dark' && darkBlue[key]) ||
+      (['000000', '181717', '0F0F11'].includes(brand.hex) ? themes[theme].ink : `#${brand.hex}`);
     return `<svg viewBox="0 0 24 24" width="24" height="24"><path fill="${fill}" d="${brand.path}"/></svg>`;
   }
   if (key !== 'SQL' && key !== 'REST APIs') throw new Error(`Missing portfolio icon: ${key}`);
@@ -87,27 +85,31 @@ function icon(name, theme, accent) {
   return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="${accent}" stroke-width="1.6">${path}</svg>`;
 }
 
-for (const [theme, palette] of Object.entries(themes)) {
-  let height = 0;
-  const body = rows.map(({ title, items }) => {
-    const top = height;
-    height += rowHeight;
-    const start = canvasWidth - rightPadding - iconSize - (items.length - 1) * iconStep;
-    const technologies = items.map((name, itemIndex) => {
-      const x = (start + itemIndex * iconStep).toFixed(1);
-      const center = (Number(x) + iconSize / 2).toFixed(1);
-      const lines = name === 'NVIDIA CUDA' ? ['NVIDIA', 'CUDA'] : [name];
-      const caption = lines.map((line, lineIndex) => `<tspan x="${center}" y="${top + 64 + lineIndex * 10}">${escape(line)}</tspan>`).join('');
-      return `<g aria-label="${escape(name)}"><title>${escape(name)}</title><g transform="translate(${x} ${top + 6}) scale(${iconSize / 24})">${icon(name, theme, palette.text)}</g><text fill="${palette.caption}" font-size="10" text-anchor="middle">${caption}</text></g>`;
-    }).join('\n');
-    const category = categoryFont.labels[title];
-    if (!category) throw new Error(`Missing Cascadia Mono category label: ${title}`);
-    return `<g data-category="${escape(title)}"><path data-font="Cascadia Mono" aria-label="${escape(title.toUpperCase())}" d="${category.path}" transform="translate(0 ${top + 36}) scale(${categoryScale} -${categoryScale})" fill="${palette.text}"><title>${escape(title.toUpperCase())}</title></path>\n${technologies}</g>`;
-  }).join('\n');
-  const description = rows.map(row => `${row.title}: ${row.items.join(', ')}`).join('; ');
-  // Keep four units below the final caption instead of a whole row's padding.
-  height -= 12;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasWidth}" height="${height}" viewBox="0 0 ${canvasWidth} ${height}" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">\n<title id="title">Palak Deb Patra — Skills</title>\n<desc id="desc">${escape(description)}</desc>\n${body}\n</svg>\n`;
-  writeFileSync(resolve(root, `Icons/tech/skills-${theme}.svg`), svg);
+// Keep the profile's selection when DevDen adds more tools.
+const supported = new Set([...Object.keys(assets), ...Object.keys(simple), 'SQL', 'Azure', 'REST APIs']);
+for (const group of groups) {
+  const items = group.categories.flatMap(category => {
+    const names = categories.get(category);
+    if (!names) throw new Error(`Missing portfolio category: ${category}`);
+    return names.map(name => name.replace(/^(AWS|Azure)\s*\(.*\)$/, '$1'));
+  }).filter(name => supported.has(name));
+  if (items.length !== 7) throw new Error(`Check the seven logos for ${group.title}: ${items.join(', ')}`);
+
+  // Match the width, heading and insets of the profile metrics panels.
+  for (const [theme, palette] of Object.entries(themes)) {
+    const logos = items.map((name, index) => {
+      const x = 10 + index * 45;
+      return `<g transform="translate(${x} 55) scale(1.25)" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
+    });
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="330" height="98" viewBox="0 0 330 98" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">${escape(group.title)}</title>
+<desc id="desc">${escape(items.join(', '))}</desc>
+<path transform="translate(9 20)" d="${group.path}" fill="none" stroke="${palette.blue}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="33" fill="${palette.blue}" font-size="17" font-weight="600">${escape(group.title)}</text>
+${logos.join('\n')}
+</svg>
+`;
+    writeFileSync(resolve(root, `Icons/tech/stack-${group.id}-${theme}.svg`), svg);
+  }
 }
-console.log(`Synced ${rows.length} categories and ${rows.reduce((count, row) => count + row.items.length, 0)} technologies from ${portfolio}.`);
+console.log(`Generated ${groups.length} tech groups for both themes from ${portfolio}.`);

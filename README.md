@@ -13,9 +13,30 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/skills-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="Icons/tech/skills-light.svg">
-    <img src="Icons/tech/skills-light.svg" width="72.1%" alt="Languages: Python, Java, C++, TypeScript, SQL. Databases: Snowflake, Oracle, MySQL, ChromaDB. AI/ML: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama. Frontend: Angular, Streamlit. APIs: FastAPI, REST APIs, GraphQL. Deployment: AWS, Azure. Tools: Git, Jupyter.">
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-languages-dark.svg">
+    <img src="Icons/tech/stack-languages-light.svg" title="Python · Java · C++ · TypeScript · SQL · Git · Jupyter" alt="Languages &amp; tools: Python, Java, C++, TypeScript, SQL, Git, Jupyter">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-ml-dark.svg">
+    <img src="Icons/tech/stack-ml-light.svg" title="PyTorch · TensorFlow · scikit-learn · OpenCV · spaCy · NLTK · NVIDIA CUDA" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA">
+  </picture>
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-data-dark.svg">
+    <img src="Icons/tech/stack-data-light.svg" title="Snowflake · Oracle · MySQL · ChromaDB · LangGraph · LangChain · Ollama" alt="Data &amp; agents: Snowflake, Oracle, MySQL, ChromaDB, LangGraph, LangChain, Ollama">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-web-dark.svg">
+    <img src="Icons/tech/stack-web-light.svg" title="Angular · Streamlit · FastAPI · REST APIs · GraphQL · AWS · Azure" alt="Web &amp; cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure">
+  </picture>
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/metrics/activity-dark.svg">
+    <img src="Icons/metrics/activity-light.svg" alt="GitHub overview, GitHub Readme Stats tier and recent public commits by hour and weekday in IST">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Icons/metrics/calendar-dark.svg">
+    <img src="Icons/metrics/calendar-light.svg" alt="26-week contribution calendar, streaks and primary languages by public repository">
   </picture>
   <br>
   <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/d16f959ebd01692e972ba77c5727c3d6e233cb22/Icons/tech/wave-footer.svg" width="72.1%" alt="Decorative wave footer">

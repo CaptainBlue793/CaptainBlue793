@@ -1,0 +1,274 @@
+"""Render profile statistics using the GitHub CLI and Python's standard library."""
+
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from html import escape
+from math import sqrt
+import json
+from pathlib import Path
+import subprocess
+
+
+OUTPUT = Path(__file__).resolve().parents[1] / "Icons" / "metrics"
+QUERY = """
+query($endCursor: String) {
+  user(login: "CaptainBlue793") {
+    followers { totalCount }
+    pullRequests { totalCount }
+    issues { totalCount }
+    contributionsCollection {
+      totalPullRequestReviewContributions
+      totalCommitContributions
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { contributionCount weekday } }
+      }
+    }
+    repositories(first: 100, after: $endCursor, privacy: PUBLIC, ownerAffiliations: OWNER) {
+      pageInfo { hasNextPage endCursor }
+      nodes { isFork stargazerCount primaryLanguage { name color } }
+    }
+  }
+}
+"""
+
+
+def fetch():
+    result = subprocess.check_output(
+        ["gh", "api", "graphql", "--paginate", "--slurp", "-f", f"query={QUERY}"],
+        timeout=90,
+    )
+    users = [page["data"]["user"] for page in json.loads(result)]
+    repos = [repo for user in users for repo in user["repositories"]["nodes"]]
+    search = "search/commits?q=author:CaptainBlue793+is:public&sort=author-date&order=desc&per_page=100"
+    ist = timezone(timedelta(hours=5, minutes=30))
+    commits = {}
+    for page in range(1, 6):
+        result = subprocess.check_output(
+            ["gh", "api", f"{search}&page={page}", "--jq",
+             "[.items[] | [.sha, .commit.author.date]]"], timeout=30
+        )
+        batch = json.loads(result)
+        for sha, timestamp in batch:
+            commits[sha] = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone(ist)
+        if len(batch) < 100:
+            break
+    if not commits and users[0]["contributionsCollection"]["totalCommitContributions"]:
+        raise RuntimeError("Empty commit search. Keeping the previous activity chart.")
+    return users[0], repos, list(commits.values())
+
+
+def streaks(days):
+    current = best = 0
+    for i, day in enumerate(days):
+        if day["contributionCount"]:
+            current += 1
+            best = max(current, best)
+        elif i < len(days) - 1:  # Today is still in progress.
+            current = 0
+    return current, best
+
+
+def primary_languages(originals):
+    counts = Counter(repo["primaryLanguage"]["name"] for repo in originals if repo["primaryLanguage"])
+    languages = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
+    if len(languages) > 4:
+        languages = languages[:3] + [("Other", sum(count for _, count in languages[3:]))]
+    return languages
+
+
+def readme_rank(user, stars):
+    """Default GitHub Readme Stats formula. See GITHUB-README-STATS-LICENSE.txt."""
+    # https://github.com/anuraghazra/github-readme-stats/blob/master/src/calculateRank.js
+    year = user["contributionsCollection"]
+    commits = year["totalCommitContributions"]
+    reviews = year["totalPullRequestReviewContributions"]
+    followers = user["followers"]["totalCount"]
+    pulls = user["pullRequests"]["totalCount"]
+    issues = user["issues"]["totalCount"]
+    score = (
+        2 * (1 - 2 ** (-commits / 250))
+        + 3 * (1 - 2 ** (-pulls / 50))
+        + (1 - 2 ** (-issues / 25))
+        + (1 - 2 ** (-reviews / 2))
+        + 4 * stars / (stars + 50)
+        + followers / (followers + 10)
+    ) / 12
+    thresholds = (1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100)
+    tiers = ("S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C")
+    tier = next(label for limit, label in zip(thresholds, tiers) if 100 * (1 - score) <= limit)
+    return tier, score
+
+
+# Small outline icons drawn on a 16-unit grid.
+ICONS = {
+    "overview": "M2 13V3M2 13H15M5 10V7M9 10V3M13 10V5",
+    "repos": "M4 2H13V14H4a2 2 0 0 1 0-4H13M2 12V4a2 2 0 0 1 2-2M5 5H9",
+    "stars": "M8 1l2.1 4.4 4.9.7-3.5 3.5.8 4.9L8 12.2l-4.3 2.3.8-4.9L1 6.1l4.9-.7Z",
+    "people": "M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M1 14a5 5 0 0 1 10 0M11 2a3 3 0 0 1 0 6M12 10q3 1 3 4",
+    "commit": "M1 8H5M11 8H15M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+    "pull": "M3 5V11M4.5 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M4.5 12.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M14 12.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M12.5 11V6Q12.5 4 10 4H7M9.5 1.5L7 4l2.5 2.5",
+    "calendar": "M2 3H14V14H2ZM2 7H14M5 1V5M11 1V5",
+    "activity": "M1 8H4L6 2L10 14L12 8H15",
+    "time": "M15 8a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 4V8L11 10",
+    "code": "M5 4L1 8L5 12M11 4L15 8L11 12M9 2L7 14",
+}
+
+
+class Panel:
+    def __init__(self, theme):
+        dark = theme == "dark"
+        self.ink = "#e6edf3" if dark else "#1f2328"
+        self.muted = "#a3afbd" if dark else "#59636e"
+        self.blue = "#58a6ff" if dark else "#0969da"
+        self.rule = "#30363d" if dark else "#d8dee4"
+        self.green = ["#212830", "#0e4429", "#006d32", "#26a641", "#39d353"] if dark else [
+            "#eaeef2", "#aceebb", "#4ac26b", "#2da44e", "#116329"]
+        self.items = []
+        self.labels = []
+
+    def text(self, x, y, label, size=14, color=None, anchor="start", bold=False):
+        label = escape(str(label))
+        self.labels.append(label)
+        self.items.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color or self.ink}" '
+                          f'font-weight="{600 if bold else 400}" text-anchor="{anchor}">{label}</text>')
+
+    def icon(self, x, y, key, color):
+        self.items.append(f'<path transform="translate({x} {y-13})" d="{ICONS[key]}" fill="none" '
+                          f'stroke="{color}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>')
+
+    def heading(self, y, icon, label):
+        self.icon(9, y, icon, self.blue)
+        self.text(34, y, label, 17, self.blue, bold=True)
+
+    def rect(self, x, y, width, height, fill, radius=2):
+        self.items.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
+                          f'rx="{radius}" fill="{fill}"/>')
+
+    def svg(self, title):
+        return "\n".join([
+            '<svg xmlns="http://www.w3.org/2000/svg" width="330" height="434" viewBox="0 0 330 434" '
+            'font-family="Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{title}</title><desc id="desc">{" · ".join(self.labels)}</desc>',
+            *self.items, "</svg>", ""
+        ])
+
+
+def overview(panel, user, repos):
+    stars = sum(repo["stargazerCount"] for repo in repos)
+    year = user["contributionsCollection"]
+    tier, score = readme_rank(user, stars)
+    panel.heading(42, "overview", "GitHub overview")
+    rows = [
+        ("repos", len(repos), "public repositories"),
+        ("stars", stars, "stars received"),
+        ("people", user["followers"]["totalCount"], "followers"),
+        ("pull", user["pullRequests"]["totalCount"], "pull requests"),
+        ("commit", year["totalCommitContributions"], "commits · 12 mo"),
+        ("activity", year["contributionCalendar"]["totalContributions"], "contributions · 12 mo"),
+    ]
+    for i, (symbol, value, label) in enumerate(rows):
+        y = 73 + i * 26
+        panel.icon(9, y, symbol, panel.muted)
+        panel.text(34, y, f"{value:,} {label}", color=panel.ink)
+    panel.items.extend([
+        f'<circle cx="256" cy="112" r="37" stroke="{panel.rule}" stroke-width="6" fill="none"/>',
+        f'<circle cx="256" cy="112" r="37" stroke="{panel.green[3]}" stroke-width="6" fill="none" '
+        f'pathLength="100" stroke-dasharray="{score * 100:.2f} 100" stroke-linecap="round" '
+        'transform="rotate(-90 256 112)"/>',
+    ])
+    panel.text(256, 122, tier, 30, panel.ink, "middle", True)
+    panel.text(256, 176, "README Stats tier", 13, panel.muted, "middle")
+
+
+def coding_habits(panel, commits):
+    panel.heading(249, "time", "Coding habits")
+    panel.text(9, 274, f"{len(commits)} recent public commits · IST", 13, panel.muted)
+    hourly = Counter(stamp.hour for stamp in commits)
+    daily = Counter(stamp.weekday() for stamp in commits)
+    peak = max(hourly.values(), default=1)
+    for hour in range(24):
+        count = hourly[hour]
+        x = 10 + 13 * hour
+        height = max(2, round(58 * count / peak))
+        shade = 0 if not count else (3 if count < peak else 4)
+        panel.rect(x, 353 - height, 8, height, panel.green[shade], 3)
+        if count == peak:
+            panel.text(x+4, 289, count, 11, panel.muted, "middle")
+        if hour % 3 == 0 or hour == 23:
+            panel.text(x+4, 370, f"{hour:02}", 11, panel.muted, "middle")
+    for i, day in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
+        x = 10 + i * 45
+        height = max(2, round(21 * daily[i] / max(daily.values(), default=1)))
+        panel.rect(x, 406 - height, 36, height, panel.green[3 if daily[i] else 0])
+        panel.text(x+18, 423, day, 11, panel.muted, "middle")
+
+
+def calendar(panel, weeks):
+    panel.heading(42, "calendar", "Contribution calendar")
+    panel.text(320, 42, "26 weeks", 12, panel.muted, "end")
+    days = [day for week in weeks for day in week["contributionDays"]]
+    current, best = streaks(days)
+    recent = weeks[-26:]
+    peak = max((day["contributionCount"] for week in recent for day in week["contributionDays"]), default=0)
+    # Draw the far side first, so a tall column hides the cells behind it.
+    for w, week in enumerate(recent):
+        for day in week["contributionDays"]:
+            d, count = day["weekday"], day["contributionCount"]
+            x = 74 + (w - d) * 9.25
+            y = 74 + (w + d) * 3.45
+            ratio = sqrt(count / max(1, peak))
+            height = 1 + round(38 * ratio)
+            level = 0 if not count else min(4, 1 + int(4 * ratio))
+            color = panel.green[level]
+            panel.items.append(
+                f'<g transform="translate({x:.2f} {y-height:.2f})" fill="{color}">'
+                f'<path d="M-9 0l9 3.3 9-3.3v{height}l-9 3.3-9-3.3Z"/>'
+                f'<path d="M-9 0l9 3.3v{height}l-9-3.3Z" fill="#000" opacity=".18"/>'
+                f'<path d="M9 0L0 3.3v{height}l9-3.3Z" fill="#000" opacity=".36"/>'
+                '<path d="M0-3.3L9 0 0 3.3-9 0Z"/></g>'
+            )
+    panel.text(9, 203, f"Current streak · {current}d", 13, panel.muted)
+    panel.text(319, 203, f"Best in 12 mo · {best}d", 13, panel.muted, "end")
+
+
+def languages(panel, repos):
+    originals = [repo for repo in repos if not repo["isFork"]]
+    groups = primary_languages(originals)
+    colors = {r["primaryLanguage"]["name"]: r["primaryLanguage"]["color"]
+              for r in originals if r["primaryLanguage"]}
+    panel.heading(249, "code", "Top languages")
+    panel.text(9, 274, "By primary language of each repository", 13, panel.muted)
+    total = sum(count for _, count in groups)
+    offset = 0
+    for i, (name, count) in enumerate(groups):
+        x = 9 + round(312 * offset / total)
+        offset += count
+        right = 9 + round(312 * offset / total)
+        color = colors.get(name) or panel.muted
+        panel.rect(x, 294, max(1, right-x-2), 10, color, 3)
+        y = 332 + i * 29
+        panel.items.append(f'<circle cx="15" cy="{y-5}" r="5" fill="{color}"/>')
+        panel.text(31, y, name)
+        panel.text(318, y, f"{count / total:.1%}", 14, panel.muted, "end")
+
+
+def render(theme, user, repos, commits):
+    left, right = Panel(theme), Panel(theme)
+    overview(left, user, repos)
+    coding_habits(left, commits)
+    calendar(right, user["contributionsCollection"]["contributionCalendar"]["weeks"])
+    languages(right, repos)
+    return {
+        f"activity-{theme}.svg": left.svg("GitHub overview and coding habits"),
+        f"calendar-{theme}.svg": right.svg("Contributions and primary languages"),
+    }
+
+
+if __name__ == "__main__":
+    data = fetch()
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for theme in ("light", "dark"):
+        for name, content in render(theme, *data).items():
+            (OUTPUT / name).write_text(content, encoding="utf-8", newline="\n")
+            print(name)
