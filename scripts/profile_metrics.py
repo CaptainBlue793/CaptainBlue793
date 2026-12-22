@@ -153,29 +153,30 @@ def overview(panel, user, repos):
     tier, score = readme_rank(user, stars)
     panel.heading(19, "overview", "GitHub overview")
     rows = [
-        (9, 42, "repos", len(repos), "public repos"),
-        (128, 42, "stars", stars, "stars"),
-        (9, 62, "people", user["followers"]["totalCount"], "followers"),
-        (128, 62, "pull", user["pullRequests"]["totalCount"], "PRs"),
-        (9, 82, "commit", year["totalCommitContributions"], "commits · 12 mo"),
-        (9, 102, "activity", year["contributionCalendar"]["totalContributions"], "contributions · 12 mo"),
+        (9, 42, 115, "repos", "Public repos", len(repos)),
+        (9, 62, 115, "people", "Followers", user["followers"]["totalCount"]),
+        (123, 42, 232, "stars", "Stars", stars),
+        (123, 62, 232, "pull", "Pull requests", user["pullRequests"]["totalCount"]),
+        (9, 82, 232, "commit", "Commits (12 mo)", year["totalCommitContributions"]),
+        (9, 102, 232, "activity", "Contributions (12 mo)", year["contributionCalendar"]["totalContributions"]),
     ]
-    for x, y, symbol, value, label in rows:
+    for x, y, value_x, symbol, label, value in rows:
         panel.icon(x, y, symbol, panel.muted)
-        panel.text(x + 22, y, f"{value:,} {label}")
+        panel.text(x + 20, y, label, panel.muted)
+        panel.text(value_x, y, f"{value:,}", anchor="end")
     panel.items.extend([
-        f'<circle cx="262" cy="52" r="20" stroke="{panel.rule}" stroke-width="4" fill="none"/>',
-        f'<circle cx="262" cy="52" r="20" stroke="{panel.green[3]}" stroke-width="4" fill="none" '
+        f'<circle cx="282" cy="52" r="20" stroke="{panel.rule}" stroke-width="4" fill="none"/>',
+        f'<circle cx="282" cy="52" r="20" stroke="{panel.green[3]}" stroke-width="4" fill="none" '
         f'pathLength="100" stroke-dasharray="{score * 100:.2f} 100" stroke-linecap="round" '
-        'transform="rotate(-90 262 52)"/>',
+        'transform="rotate(-90 282 52)"/>',
     ])
-    panel.text(262, 56.5, tier, panel.ink, "middle", True)
-    panel.text(262, 93, "README Stats tier", panel.muted, "middle")
+    panel.text(282, 56, tier, anchor="middle", bold=True)
+    panel.text(282, 91, "README tier", panel.muted, "middle")
 
 
 def coding_habits(panel, commits):
     panel.heading(19, "time", "Coding habits")
-    panel.text(319, 19, f"Last {len(commits)} commits · IST", panel.muted, "end")
+    panel.text(319, 19, f"{len(commits)} recent commits · IST", panel.muted, "end")
     hourly = Counter(stamp.hour for stamp in commits)
     daily = Counter(stamp.weekday() for stamp in commits)
     peak_hour = max(hourly, key=hourly.get, default=None)
@@ -199,7 +200,7 @@ def coding_habits(panel, commits):
 
 def calendar(panel, weeks):
     panel.heading(19, "calendar", "Contribution calendar")
-    panel.text(320, 19, "26 weeks", panel.muted, "end")
+    panel.text(319, 19, "26 weeks", panel.muted, "end")
     days = [day for week in weeks for day in week["contributionDays"]]
     current, best = streaks(days)
     recent = weeks[-26:]
@@ -224,9 +225,9 @@ def calendar(panel, weeks):
                 '<path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>'
             )
     panel.items.append("</g>")
-    for y, label, count in [(40, "Current streak", current), (81, "Best in 12 mo", best)]:
+    for y, label, count in [(42, "Current streak", current), (82, "Best (12 mo)", best)]:
         panel.text(275, y, label, panel.muted, "middle")
-        panel.text(275, y + 19, f"{count}d", panel.ink, "middle", True)
+        panel.text(275, y + 16, f"{count}d", anchor="middle", bold=True)
 
 
 def languages(panel, repos):
@@ -265,7 +266,7 @@ def render(theme, user, repos, commits):
         svg = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" font-family="{STYLE["fontFamily"]}" font-size="{STYLE["fontSize"]}" '
-            'role="img" aria-labelledby="title desc">',
+            'style="font-variant-numeric: tabular-nums" role="img" aria-labelledby="title desc">',
             f'<title id="title">GitHub metrics</title><desc id="desc">{description}</desc>',
             f'<path d="{rules}" stroke="{panels[0].rule}" fill="none" vector-effect="non-scaling-stroke"/>',
         ]
