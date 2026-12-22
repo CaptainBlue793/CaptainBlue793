@@ -2,10 +2,11 @@
 
 The README uses wide and narrow versions of the stack in light and dark
 themes. Each section uses the same 72.1% width as the five 14.42% letters
-in each row of the name. Both versions use three columns and two rows.
-The groups read left to right as Languages, Tools, Databases, Web/Cloud,
-ML/AI, and Agents. At 680 px and below, the seven-logo groups wrap within
-their cells. The hover label and alternative text name all 28 technologies. The SVGs include the gradient dividers.
+in each row of the name. Both versions use three rows and two columns.
+The rows are Languages and Tools, Databases and Web/Cloud, and ML/AI and
+Agents. At 680 px and below, the same layout uses smaller logos. Plain,
+theme-aware rules separate the stack from the header and metrics. The
+hover label and alternative text name all 28 technologies.
 
 Run `node scripts/sync-portfolio-skills.mjs` from this repository to refresh
 both themes from the sibling DevDen checkout with its dependencies installed.

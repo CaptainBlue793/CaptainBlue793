@@ -87,32 +87,26 @@ for (const group of groups) {
   if (group.items.length !== group.iconCount) throw new Error(`Unexpected logo count for ${group.title}`);
 }
 
-// Embed the gradient so the rules don't each occupy a separate README line.
-const divider = readFileSync(resolve(root, 'Icons/section-divider.svg'), 'utf8')
-  .replace('<svg ', '<svg id="divider" ');
-
 for (const [theme, palette] of Object.entries(themes)) {
   const rule = theme === 'dark' ? '#30363d' : '#d0d7de';
   const description = groups.map(g => `${g.title}: ${g.items.join(', ')}`).join('. ');
   for (const layout of ['wide', 'narrow']) {
     const narrow = layout === 'narrow';
     const width = style.width[layout];
-    const columns = 3;
+    const columns = 2;
     const columnWidth = width / columns;
-    const firstRowHeight = narrow ? 49 : 63;
-    const height = firstRowHeight + (narrow ? 68 : 63);
+    const rowHeight = narrow ? 43 : 56;
+    const height = rowHeight * groups.length / columns;
     const inset = narrow ? 7 : 11;
     const iconSize = narrow ? 16 : 24;
     const iconGap = narrow ? 4 : 5;
 
     const panels = groups.map((group, i) => {
       const x = (i % columns) * columnWidth;
-      const y = i < columns ? 0 : firstRowHeight;
-      // Keep the seven-logo groups legible on phones by wrapping within their cells.
-      const logosPerLine = narrow && group.items.length > 5 ? 4 : group.items.length;
+      const y = Math.floor(i / columns) * rowHeight;
       const logos = group.items.map((name, index) => {
-        const left = inset + (index % logosPerLine) * (iconSize + iconGap);
-        const top = (narrow ? 24 : 30) + Math.floor(index / logosPerLine) * (iconSize + iconGap);
+        const left = inset + index * (iconSize + iconGap);
+        const top = narrow ? 21 : 25;
         return `<g transform="translate(${left} ${top}) scale(${iconSize / 24})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
       });
       return `<g transform="translate(${x.toFixed(2)} ${y})">
@@ -120,14 +114,13 @@ for (const [theme, palette] of Object.entries(themes)) {
 ${logos.join('\n')}
 </g>`;
     });
-    const columnRules = [columnWidth, columnWidth * 2]
-      .map(x => `M${x.toFixed(2)} 7V${height - 7}`).join(' ');
+    const horizontalRules = [0.5, rowHeight + 0.5, 2 * rowHeight + 0.5, height - 0.5]
+      .map(y => `M0 ${y}H${width}`).join(' ');
+    const verticalRule = `M${columnWidth + 0.5} 7V${height - 7}`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="${style.fontFamily}" font-size="${style.fontSize}">
 <title id="title">Tech stack</title>
 <desc id="desc">${escape(description)}</desc>
-${divider}
-<use href="#divider" y="${height - 2}"/>
-<path d="M0 ${firstRowHeight + 0.5}H${width} ${columnRules}" stroke="${rule}" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="${horizontalRules} ${verticalRule}" stroke="${rule}" fill="none" vector-effect="non-scaling-stroke"/>
 ${panels.join('\n')}
 </svg>
 `;
