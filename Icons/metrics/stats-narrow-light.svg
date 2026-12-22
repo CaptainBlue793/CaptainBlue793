@@ -1,30 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="448" viewBox="0 0 330 448" font-family="Segoe UI,Arial,sans-serif" font-size="9" style="font-variant-numeric: tabular-nums" role="img" aria-labelledby="title desc">
-<title id="title">GitHub metrics</title><desc id="desc">GitHub overview · Public Repos: 15 · Stars: 22 · Followers: 171 · Pull Requests: 23 · Commits (12 mo): 2,106 · Contributions (12 mo): 2,137 · README Tier: B · Contribution calendar · Period: 26 weeks · Current Streak: 6d · Best Streak (12 mo): 7d · Coding habits · Recent Commits: 500 (IST) · Peak Hour: 21:00 (164 commits) · 00 · 03 · 06 · 09 · 12 · 15 · 18 · 21 · 23 · Mon · Tue · Wed · Thu · Fri · Sat · Sun · Top languages · Measured By: Public repos · Python: 53.8% · Jupyter Notebook: 30.8% · HTML: 7.7% · TypeScript: 7.7%</desc>
-<path d="M0 112.5H330 M0 224.5H330 M0 336.5H330" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="224" viewBox="0 0 330 224" font-family="Segoe UI,Arial,sans-serif" font-size="8" style="font-variant-numeric: tabular-nums" role="img" aria-labelledby="title desc">
+<title id="title">GitHub metrics</title><desc id="desc">GitHub Overview · Public Repos: 15 · Pull Requests: 23 · Commits (12 mo): 2,106 · Contributions (12 mo): 2,137 · README Tier: B · Contribution Calendar · Period: 26 weeks · Current Streak: 6d · Best (12 mo): 7d</desc>
+<path d="M0 112.5H330" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
 <g transform="translate(0 0)">
 <path transform="translate(9 7) scale(.875)" d="M2 13V3M2 13H15M5 10V7M9 10V3M13 10V5" fill="none" stroke="#0969da" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="19" fill="#0969da" font-weight="600" text-anchor="start">GitHub overview</text>
-<path transform="translate(9 33) scale(.875)" d="M4 2H13V14H4a2 2 0 0 1 0-4H13M2 12V4a2 2 0 0 1 2-2M5 5H9" fill="none" stroke="#59636e" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="29" y="45" fill="#1f2328" font-weight="400" text-anchor="start">Public Repos: 15</text>
-<path transform="translate(169 33) scale(.875)" d="M8 1l2.1 4.4 4.9.7-3.5 3.5.8 4.9L8 12.2l-4.3 2.3.8-4.9L1 6.1l4.9-.7Z" fill="none" stroke="#59636e" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="189" y="45" fill="#1f2328" font-weight="400" text-anchor="start">Stars: 22</text>
-<path transform="translate(9 56) scale(.875)" d="M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M1 14a5 5 0 0 1 10 0M11 2a3 3 0 0 1 0 6M12 10q3 1 3 4" fill="none" stroke="#59636e" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="29" y="68" fill="#1f2328" font-weight="400" text-anchor="start">Followers: 171</text>
-<path transform="translate(169 56) scale(.875)" d="M3 5V11M4.5 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M4.5 12.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M14 12.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M12.5 11V6Q12.5 4 10 4H7M9.5 1.5L7 4l2.5 2.5" fill="none" stroke="#59636e" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="189" y="68" fill="#1f2328" font-weight="400" text-anchor="start">Pull Requests: 23</text>
-<path transform="translate(9 79) scale(.875)" d="M1 8H5M11 8H15M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none" stroke="#59636e" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="29" y="91" fill="#1f2328" font-weight="400" text-anchor="start">Commits (12 mo): 2,106</text>
-<path transform="translate(169 79) scale(.875)" d="M1 8H4L6 2L10 14L12 8H15" fill="none" stroke="#59636e" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="189" y="91" fill="#1f2328" font-weight="400" text-anchor="start">Contributions (12 mo): 2,137</text>
-<circle cx="242" cy="16" r="5.5" stroke="#d8dee4" stroke-width="1.5" fill="none"/>
-<circle cx="242" cy="16" r="5.5" stroke="#2da44e" stroke-width="1.5" fill="none" pathLength="100" stroke-dasharray="41.50 100" stroke-linecap="round" transform="rotate(-90 242 16)"/>
-<text x="254" y="19" fill="#1f2328" font-weight="400" text-anchor="start">README Tier: B</text>
+<text x="32" y="19" fill="#0969da" font-size="9" font-weight="600">GitHub Overview</text>
+<path d="M165.5 28V104" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<text x="10" y="39" fill="#59636e" text-anchor="start">Public Repos:</text>
+<text x="154" y="39" fill="#1f2328" text-anchor="end">15</text>
+<path d="M10 45.5H154" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<text x="10" y="58" fill="#59636e" text-anchor="start">Pull Requests:</text>
+<text x="154" y="58" fill="#1f2328" text-anchor="end">23</text>
+<path d="M10 64.5H154" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<text x="10" y="77" fill="#59636e" text-anchor="start">Commits (12 mo):</text>
+<text x="154" y="77" fill="#1f2328" text-anchor="end">2,106</text>
+<path d="M10 83.5H154" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<text x="10" y="96" fill="#59636e" text-anchor="start">Contributions (12 mo):</text>
+<text x="154" y="96" fill="#1f2328" text-anchor="end">2,137</text>
+<text x="247.5" y="40" fill="#59636e" text-anchor="middle">README Tier</text>
+<circle cx="247.5" cy="74" r="23" stroke="#d8dee4" stroke-width="3" fill="none"/>
+<circle cx="247.5" cy="74" r="23" stroke="#2da44e" stroke-width="3" fill="none" pathLength="100" stroke-dasharray="41.50 100" stroke-linecap="round" transform="rotate(-90 247.5 74)"/>
+<text x="247.5" y="74" fill="#1f2328" font-size="9" font-weight="600" text-anchor="middle" dominant-baseline="central">B</text>
 </g>
 <g transform="translate(0 112)">
 <path transform="translate(9 7) scale(.875)" d="M2 3H14V14H2ZM2 7H14M5 1V5M11 1V5" fill="none" stroke="#0969da" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="19" fill="#0969da" font-weight="600" text-anchor="start">Contribution calendar</text>
-<text x="319" y="19" fill="#1f2328" font-weight="400" text-anchor="end">Period: 26 weeks</text>
-<g transform="translate(3 12) scale(.68)">
+<text x="32" y="19" fill="#0969da" font-size="9" font-weight="600">Contribution Calendar</text>
+<path d="M240.5 28V104" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<g transform="translate(0 12) scale(.74 .67)">
 <g transform="translate(74.00 57.00)" fill="#eaeef2"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 <g transform="translate(64.75 59.15)" fill="#eaeef2"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 <g transform="translate(55.50 61.30)" fill="#eaeef2"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
@@ -204,77 +205,13 @@
 <g transform="translate(296.00 106.90)" fill="#4ac26b"><path d="M-9 0l9 2.05 9-2.05v7l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v7l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v7l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 <g transform="translate(286.75 108.05)" fill="#4ac26b"><path d="M-9 0l9 2.05 9-2.05v8l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v8l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v8l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 </g>
-<text x="226" y="57" fill="#1f2328" font-weight="400" text-anchor="start">Current Streak: 6d</text>
-<text x="226" y="80" fill="#1f2328" font-weight="400" text-anchor="start">Best Streak (12 mo): 7d</text>
-</g>
-<g transform="translate(0 224)">
-<path transform="translate(9 7) scale(.875)" d="M15 8a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 4V8L11 10" fill="none" stroke="#0969da" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="19" fill="#0969da" font-weight="600" text-anchor="start">Coding habits</text>
-<text x="319" y="19" fill="#1f2328" font-weight="400" text-anchor="end">Recent Commits: 500 (IST)</text>
-<text x="319" y="34" fill="#1f2328" font-weight="400" text-anchor="end">Peak Hour: 21:00 (164 commits)</text>
-<rect x="10" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<text x="14" y="70" fill="#59636e" font-weight="400" text-anchor="middle">00</text>
-<rect x="23" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<rect x="36" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="49" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<text x="53" y="70" fill="#59636e" font-weight="400" text-anchor="middle">03</text>
-<rect x="62" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="75" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="88" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<text x="92" y="70" fill="#59636e" font-weight="400" text-anchor="middle">06</text>
-<rect x="101" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="114" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="127" y="46" width="8" height="11" rx="3" fill="#2da44e"/>
-<text x="131" y="70" fill="#59636e" font-weight="400" text-anchor="middle">09</text>
-<rect x="140" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<rect x="153" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<rect x="166" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<text x="170" y="70" fill="#59636e" font-weight="400" text-anchor="middle">12</text>
-<rect x="179" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<rect x="192" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="205" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<text x="209" y="70" fill="#59636e" font-weight="400" text-anchor="middle">15</text>
-<rect x="218" y="50" width="8" height="7" rx="3" fill="#2da44e"/>
-<rect x="231" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="244" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<text x="248" y="70" fill="#59636e" font-weight="400" text-anchor="middle">18</text>
-<rect x="257" y="55" width="8" height="2" rx="3" fill="#eaeef2"/>
-<rect x="270" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<rect x="283" y="40" width="8" height="17" rx="3" fill="#116329"/>
-<text x="287" y="70" fill="#59636e" font-weight="400" text-anchor="middle">21</text>
-<rect x="296" y="47" width="8" height="10" rx="3" fill="#2da44e"/>
-<rect x="309" y="55" width="8" height="2" rx="3" fill="#2da44e"/>
-<text x="313" y="70" fill="#59636e" font-weight="400" text-anchor="middle">23</text>
-<rect x="10" y="86" width="36" height="2" rx="2" fill="#2da44e"/>
-<text x="28" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Mon</text>
-<rect x="55" y="86" width="36" height="2" rx="2" fill="#2da44e"/>
-<text x="73" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Tue</text>
-<rect x="100" y="83" width="36" height="5" rx="2" fill="#2da44e"/>
-<text x="118" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Wed</text>
-<rect x="145" y="83" width="36" height="5" rx="2" fill="#2da44e"/>
-<text x="163" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Thu</text>
-<rect x="190" y="80" width="36" height="8" rx="2" fill="#2da44e"/>
-<text x="208" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Fri</text>
-<rect x="235" y="78" width="36" height="10" rx="2" fill="#2da44e"/>
-<text x="253" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Sat</text>
-<rect x="280" y="77" width="36" height="11" rx="2" fill="#2da44e"/>
-<text x="298" y="103" fill="#59636e" font-weight="400" text-anchor="middle">Sun</text>
-</g>
-<g transform="translate(0 336)">
-<path transform="translate(9 7) scale(.875)" d="M5 4L1 8L5 12M11 4L15 8L11 12M9 2L7 14" fill="none" stroke="#0969da" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="19" fill="#0969da" font-weight="600" text-anchor="start">Top languages</text>
-<text x="319" y="19" fill="#1f2328" font-weight="400" text-anchor="end">Measured By: Public repos</text>
-<text x="9" y="41" fill="#1f2328" font-weight="400" text-anchor="start">Python: 53.8%</text>
-<rect x="134" y="33" width="130" height="6" rx="3" fill="#d8dee4"/>
-<rect x="134" y="33" width="70" height="6" rx="3" fill="#3572A5"/>
-<text x="9" y="61" fill="#1f2328" font-weight="400" text-anchor="start">Jupyter Notebook: 30.8%</text>
-<rect x="134" y="53" width="130" height="6" rx="3" fill="#d8dee4"/>
-<rect x="134" y="53" width="40" height="6" rx="3" fill="#DA5B0B"/>
-<text x="9" y="81" fill="#1f2328" font-weight="400" text-anchor="start">HTML: 7.7%</text>
-<rect x="134" y="73" width="130" height="6" rx="3" fill="#d8dee4"/>
-<rect x="134" y="73" width="10" height="6" rx="3" fill="#e34c26"/>
-<text x="9" y="101" fill="#1f2328" font-weight="400" text-anchor="start">TypeScript: 7.7%</text>
-<rect x="134" y="93" width="130" height="6" rx="3" fill="#d8dee4"/>
-<rect x="134" y="93" width="10" height="6" rx="3" fill="#3178c6"/>
+<text x="248" y="46" fill="#59636e" text-anchor="start">Period:</text>
+<text x="322" y="46" fill="#1f2328" text-anchor="end">26 weeks</text>
+<path d="M248 52.5H322" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<text x="248" y="68" fill="#59636e" text-anchor="start">Current Streak:</text>
+<text x="322" y="68" fill="#1f2328" text-anchor="end">6d</text>
+<path d="M248 74.5H322" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
+<text x="248" y="90" fill="#59636e" text-anchor="start">Best (12 mo):</text>
+<text x="322" y="90" fill="#1f2328" text-anchor="end">7d</text>
 </g>
 </svg>

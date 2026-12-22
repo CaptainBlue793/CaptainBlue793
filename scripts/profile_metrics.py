@@ -1,7 +1,5 @@
 """Render profile statistics using the GitHub CLI and Python's standard library."""
 
-from collections import Counter
-from datetime import datetime, timedelta, timezone
 from html import escape
 from math import sqrt
 import json
@@ -27,7 +25,7 @@ query($endCursor: String) {
     }
     repositories(first: 100, after: $endCursor, privacy: PUBLIC, ownerAffiliations: OWNER) {
       pageInfo { hasNextPage endCursor }
-      nodes { isFork stargazerCount primaryLanguage { name color } }
+      nodes { stargazerCount }
     }
   }
 }
@@ -41,22 +39,7 @@ def fetch():
     )
     users = [page["data"]["user"] for page in json.loads(result)]
     repos = [repo for user in users for repo in user["repositories"]["nodes"]]
-    search = "search/commits?q=author:CaptainBlue793+is:public&sort=author-date&order=desc&per_page=100"
-    ist = timezone(timedelta(hours=5, minutes=30))
-    commits = {}
-    for page in range(1, 6):
-        result = subprocess.check_output(
-            ["gh", "api", f"{search}&page={page}", "--jq",
-             "[.items[] | [.sha, .commit.author.date]]"], timeout=30
-        )
-        batch = json.loads(result)
-        for sha, timestamp in batch:
-            commits[sha] = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone(ist)
-        if len(batch) < 100:
-            break
-    if not commits and users[0]["contributionsCollection"]["totalCommitContributions"]:
-        raise RuntimeError("Empty commit search. Keeping the previous activity chart.")
-    return users[0], repos, list(commits.values())
+    return users[0], repos
 
 
 def streaks(days):
@@ -68,14 +51,6 @@ def streaks(days):
         elif i < len(days) - 1:  # Today is still in progress.
             current = 0
     return current, best
-
-
-def primary_languages(originals):
-    counts = Counter(repo["primaryLanguage"]["name"] for repo in originals if repo["primaryLanguage"])
-    languages = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
-    if len(languages) > 4:
-        languages = languages[:3] + [("Other", sum(count for _, count in languages[3:]))]
-    return languages
 
 
 def readme_rank(user, stars):
@@ -104,15 +79,7 @@ def readme_rank(user, stars):
 # Small outline icons drawn on a 16-unit grid.
 ICONS = {
     "overview": "M2 13V3M2 13H15M5 10V7M9 10V3M13 10V5",
-    "repos": "M4 2H13V14H4a2 2 0 0 1 0-4H13M2 12V4a2 2 0 0 1 2-2M5 5H9",
-    "stars": "M8 1l2.1 4.4 4.9.7-3.5 3.5.8 4.9L8 12.2l-4.3 2.3.8-4.9L1 6.1l4.9-.7Z",
-    "people": "M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M1 14a5 5 0 0 1 10 0M11 2a3 3 0 0 1 0 6M12 10q3 1 3 4",
-    "commit": "M1 8H5M11 8H15M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
-    "pull": "M3 5V11M4.5 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M4.5 12.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M14 12.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0M12.5 11V6Q12.5 4 10 4H7M9.5 1.5L7 4l2.5 2.5",
     "calendar": "M2 3H14V14H2ZM2 7H14M5 1V5M11 1V5",
-    "activity": "M1 8H4L6 2L10 14L12 8H15",
-    "time": "M15 8a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 4V8L11 10",
-    "code": "M5 4L1 8L5 12M11 4L15 8L11 12M9 2L7 14",
 }
 
 
@@ -128,86 +95,72 @@ class Panel:
         self.items = []
         self.labels = []
 
-    def text(self, x, y, label, color=None, anchor="start", bold=False):
-        label = escape(str(label))
-        self.labels.append(label)
+    def text(self, x, y, label, color=None, anchor="start"):
         self.items.append(f'<text x="{x}" y="{y}" fill="{color or self.ink}" '
-                          f'font-weight="{600 if bold else 400}" text-anchor="{anchor}">{label}</text>')
+                          f'text-anchor="{anchor}">{escape(str(label))}</text>')
 
-    def icon(self, x, y, key, color):
-        self.items.append(f'<path transform="translate({x} {y-12}) scale(.875)" d="{ICONS[key]}" fill="none" '
-                          f'stroke="{color}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>')
+    def heading(self, symbol, label):
+        self.labels.append(label)
+        self.items.append(
+            f'<path transform="translate(9 7) scale(.875)" d="{ICONS[symbol]}" fill="none" '
+            f'stroke="{self.blue}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+        self.items.append(
+            f'<text x="32" y="19" fill="{self.blue}" font-size="{STYLE["fontSize"]}" '
+            f'font-weight="600">{escape(label)}</text>'
+        )
 
-    def heading(self, y, icon, label):
-        self.icon(9, y, icon, self.blue)
-        self.text(32, y, label, self.blue, bold=True)
+    def rule_path(self, path):
+        self.items.append(
+            f'<path d="{path}" stroke="{self.rule}" fill="none" vector-effect="non-scaling-stroke"/>'
+        )
 
-    def field(self, x, y, label, value, *, anchor="start"):
-        self.text(x, y, f"{label}: {value}", anchor=anchor)
-
-    def rect(self, x, y, width, height, fill, radius=2):
-        self.items.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
-                          f'rx="{radius}" fill="{fill}"/>')
+    def table(self, rows, *, left, right, first_baseline, row_height):
+        for index, (label, value) in enumerate(rows):
+            y = first_baseline + index * row_height
+            self.labels.append(f"{label}: {value}")
+            self.text(left, y, f"{label}:", self.muted)
+            self.text(right, y, value, anchor="end")
+            if index < len(rows) - 1:
+                self.rule_path(f"M{left} {y + 6.5}H{right}")
 
 
 def overview(panel, user, repos):
     stars = sum(repo["stargazerCount"] for repo in repos)
     year = user["contributionsCollection"]
     tier, score = readme_rank(user, stars)
-    panel.heading(19, "overview", "GitHub overview")
-    rows = [
-        (9, 45, "repos", "Public Repos", len(repos)),
-        (169, 45, "stars", "Stars", stars),
-        (9, 68, "people", "Followers", user["followers"]["totalCount"]),
-        (169, 68, "pull", "Pull Requests", user["pullRequests"]["totalCount"]),
-        (9, 91, "commit", "Commits (12 mo)", year["totalCommitContributions"]),
-        (169, 91, "activity", "Contributions (12 mo)", year["contributionCalendar"]["totalContributions"]),
-    ]
-    for x, y, symbol, label, value in rows:
-        panel.icon(x, y, symbol, panel.muted)
-        panel.field(x + 20, y, label, f"{value:,}")
+    panel.heading("overview", "GitHub Overview")
+    panel.rule_path("M165.5 28V104")
+    panel.table(
+        [
+            ("Public Repos", f"{len(repos):,}"),
+            ("Pull Requests", f'{user["pullRequests"]["totalCount"]:,}'),
+            ("Commits (12 mo)", f'{year["totalCommitContributions"]:,}'),
+            ("Contributions (12 mo)", f'{year["contributionCalendar"]["totalContributions"]:,}'),
+        ],
+        left=10, right=154, first_baseline=39, row_height=19,
+    )
+    panel.labels.append(f"README Tier: {tier}")
+    panel.text(247.5, 40, "README Tier", panel.muted, anchor="middle")
     panel.items.extend([
-        f'<circle cx="242" cy="16" r="5.5" stroke="{panel.rule}" stroke-width="1.5" fill="none"/>',
-        f'<circle cx="242" cy="16" r="5.5" stroke="{panel.green[3]}" stroke-width="1.5" fill="none" '
+        f'<circle cx="247.5" cy="74" r="23" stroke="{panel.rule}" stroke-width="3" fill="none"/>',
+        f'<circle cx="247.5" cy="74" r="23" stroke="{panel.green[3]}" stroke-width="3" fill="none" '
         f'pathLength="100" stroke-dasharray="{score * 100:.2f} 100" stroke-linecap="round" '
-        'transform="rotate(-90 242 16)"/>',
+        'transform="rotate(-90 247.5 74)"/>',
+        f'<text x="247.5" y="74" fill="{panel.ink}" font-size="{STYLE["fontSize"]}" '
+        f'font-weight="600" text-anchor="middle" dominant-baseline="central">{escape(tier)}</text>',
     ])
-    panel.field(254, 19, "README Tier", tier)
-
-
-def coding_habits(panel, commits):
-    panel.heading(19, "time", "Coding habits")
-    panel.field(319, 19, "Recent Commits", f"{len(commits):,} (IST)", anchor="end")
-    hourly = Counter(stamp.hour for stamp in commits)
-    daily = Counter(stamp.weekday() for stamp in commits)
-    peak_hour = max(hourly, key=hourly.get, default=None)
-    peak = hourly[peak_hour] or 1
-    if peak_hour is not None:
-        panel.field(319, 34, "Peak Hour", f"{peak_hour:02}:00 ({peak:,} commits)", anchor="end")
-    for hour in range(24):
-        count = hourly[hour]
-        x = 10 + 13 * hour
-        height = max(2, round(17 * count / peak))
-        shade = 0 if not count else (3 if count < peak else 4)
-        panel.rect(x, 57 - height, 8, height, panel.green[shade], 3)
-        if hour % 3 == 0 or hour == 23:
-            panel.text(x+4, 70, f"{hour:02}", panel.muted, "middle")
-    for i, day in enumerate(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]):
-        x = 10 + i * 45
-        height = max(2, round(11 * daily[i] / max(daily.values(), default=1)))
-        panel.rect(x, 88 - height, 36, height, panel.green[3 if daily[i] else 0])
-        panel.text(x+18, 103, day, panel.muted, "middle")
 
 
 def calendar(panel, weeks):
-    panel.heading(19, "calendar", "Contribution calendar")
-    panel.field(319, 19, "Period", "26 weeks", anchor="end")
+    panel.heading("calendar", "Contribution Calendar")
     days = [day for week in weeks for day in week["contributionDays"]]
     current, best = streaks(days)
     recent = weeks[-26:]
+    panel.rule_path("M240.5 28V104")
     peak = max((day["contributionCount"] for week in recent for day in week["contributionDays"]), default=0)
-    # Keep the original projection and put the streaks beside the calendar.
-    panel.items.append('<g transform="translate(3 12) scale(.68)">')
+    # The graph occupies the left 73% of the panel.
+    panel.items.append('<g transform="translate(0 12) scale(.74 .67)">')
     # Draw the far side first, so a tall column hides the cells behind it.
     for w, week in enumerate(recent):
         for day in week["contributionDays"]:
@@ -226,45 +179,32 @@ def calendar(panel, weeks):
                 '<path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>'
             )
     panel.items.append("</g>")
-    panel.field(226, 57, "Current Streak", f"{current}d")
-    panel.field(226, 80, "Best Streak (12 mo)", f"{best}d")
+    period = f"{len(recent)} {'week' if len(recent) == 1 else 'weeks'}"
+    panel.table(
+        [
+            ("Period", period),
+            ("Current Streak", f"{current}d"),
+            ("Best (12 mo)", f"{best}d"),
+        ],
+        left=248, right=322, first_baseline=46, row_height=22,
+    )
 
 
-def languages(panel, repos):
-    originals = [repo for repo in repos if not repo["isFork"]]
-    groups = primary_languages(originals)
-    colors = {r["primaryLanguage"]["name"]: r["primaryLanguage"]["color"]
-              for r in originals if r["primaryLanguage"]}
-    panel.heading(19, "code", "Top languages")
-    panel.field(319, 19, "Measured By", "Public repos", anchor="end")
-    total = sum(count for _, count in groups)
-    for i, (name, count) in enumerate(groups):
-        y = 41 + i * 20
-        color = colors.get(name) or panel.muted
-        panel.field(9, y, name, f"{count / total:.1%}")
-        panel.rect(134, y-8, 130, 6, panel.rule, 3)
-        panel.rect(134, y-8, max(2, round(130 * count / total)), 6, color, 3)
-
-
-def render(theme, user, repos, commits):
-    panels = [Panel(theme) for _ in range(4)]
+def render(theme, user, repos):
+    panels = [Panel(theme) for _ in range(2)]
     overview(panels[0], user, repos)
     calendar(panels[1], user["contributionsCollection"]["contributionCalendar"]["weeks"])
-    coding_habits(panels[2], commits)
-    languages(panels[3], repos)
     description = " · ".join(label for panel in panels for label in panel.labels)
     layouts = {
-        "wide": (224, [(0, 0), (346, 0), (0, 112), (346, 112)],
-                 "M0 112.5H676 M338.5 7V217"),
-        "narrow": (448, [(0, 0), (0, 112), (0, 224), (0, 336)],
-                   "M0 112.5H330 M0 224.5H330 M0 336.5H330"),
+        "wide": (112, [(0, 0), (346, 0)], "M338.5 7V105"),
+        "narrow": (224, [(0, 0), (0, 112)], "M0 112.5H330"),
     }
     graphics = {}
     for layout, (height, positions, rules) in layouts.items():
         width = STYLE["width"][layout]
         svg = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-            f'viewBox="0 0 {width} {height}" font-family="{STYLE["fontFamily"]}" font-size="{STYLE["fontSize"]}" '
+            f'viewBox="0 0 {width} {height}" font-family="{STYLE["fontFamily"]}" font-size="{STYLE["bodyFontSize"]}" '
             'style="font-variant-numeric: tabular-nums" role="img" aria-labelledby="title desc">',
             f'<title id="title">GitHub metrics</title><desc id="desc">{description}</desc>',
             f'<path d="{rules}" stroke="{panels[0].rule}" fill="none" vector-effect="non-scaling-stroke"/>',

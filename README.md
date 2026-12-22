@@ -22,7 +22,7 @@
     <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="Icons/metrics/stats-narrow-dark.svg">
     <source media="(max-width: 680px)" srcset="Icons/metrics/stats-narrow-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="Icons/metrics/stats-wide-dark.svg">
-    <img src="Icons/metrics/stats-wide-light.svg" width="72.1%" title="GitHub activity and languages" alt="GitHub overview, README Stats tier, 26-week contribution calendar, streaks, commit times in IST and primary languages by public repository.">
+    <img src="Icons/metrics/stats-wide-light.svg" width="72.1%" title="GitHub overview and contribution calendar" alt="Public repositories, pull requests, commits, contributions, README tier, and a 3D contribution calendar with current and best streaks.">
   </picture><br>
   <img src="Icons/tech/wave-footer.svg" width="72.1%" alt="Decorative wave footer">
 </p>

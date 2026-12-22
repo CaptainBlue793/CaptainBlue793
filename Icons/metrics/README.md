@@ -1,8 +1,10 @@
 # Profile metrics
 
 The README scales the metrics to the animated header's width of 72.1%.
-The wide layout shares the tech stack's two columns. The narrow layout
-uses a single column at viewport widths of 680 px or less.
+The overview and contribution calendar sit side by side above 680 px and
+stack at narrower widths. The overview gives equal space to its statistics
+table and tier ring. The calendar reserves about 73% of its width for the
+3D contributions and the rest for the period and streaks.
 
 ## Refresh
 
@@ -12,14 +14,12 @@ workflow uses GitHub's built-in token and runs daily at 02:23 UTC or manually
 from Actions. It updates only the four SVGs in this directory.
 
 A personal token may see different contribution totals than the workflow.
-Use the workflow's output for the public profile. No raw commit records or
-email addresses are written to the repository.
+Use the workflow's output for the public profile.
 
 ## What the charts measure
 
-- The overview counts owned public repositories, stars on those repositories,
-  followers and total pull requests. Commits and contributions cover GitHub's
-  rolling year.
+- The overview shows owned public repositories, total pull requests, and
+  GitHub's rolling-year commit and contribution counts.
 - The ring uses the default [GitHub Readme Stats ranking formula](https://github.com/anuraghazra/github-readme-stats/blob/master/src/calculateRank.js).
   It combines past-year commits and reviews with stars, followers, issues and
   pull requests. The grade is a community metric. The arc shows the weighted
@@ -27,23 +27,14 @@ email addresses are written to the repository.
 - The calendar shows the latest 26 GitHub calendar weeks. Each column is one
   day. Height follows the square root of daily contributions to keep quieter
   days visible. Streaks use the rolling year. Today can still be in progress.
-- Hour and weekday bars use up to 500 recent public commits returned by
-  GitHub commit search, deduplicated by SHA and grouped by author time in
-  India (UTC+05:30). The two charts scale independently.
-- Each public, non-fork repository with a detected primary language counts
-  once. When more than four languages appear, the chart groups everything
-  after the top three into Other.
 
 ## Source research
 
 The rendering code is local. The design draws on the
 [isometric calendar](https://github.com/lowlighter/metrics/blob/master/source/plugins/isocalendar/index.mjs)
-and [coding habits](https://github.com/lowlighter/metrics/blob/master/source/plugins/habits/index.mjs)
 from lowlighter/metrics. Related implementations reviewed include
 [GitHub Profile 3D Contrib](https://github.com/yoshi389111/github-profile-3d-contrib/blob/main/src/create-3d-contrib.ts),
-[Profile Summary Cards](https://github.com/vn7n24fzkq/github-profile-summary-cards/blob/main/src/github-api/productive-time.ts),
-[Streak Stats](https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/stats.php)
-and [Readme Activity Graph](https://github.com/Ashutosh00710/github-readme-activity-graph).
+[Streak Stats](https://github.com/DenverCoder1/github-readme-streak-stats/blob/main/src/stats.php).
 
 For README layout and SVG embedding, see
 [GitHub Profile README Generator](https://github.com/rahuldkjain/github-profile-readme-generator),
