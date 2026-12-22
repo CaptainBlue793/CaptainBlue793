@@ -12,7 +12,8 @@ Run `node scripts/sync-portfolio-skills.mjs` from this repository to refresh
 both themes from the sibling DevDen checkout with its dependencies installed.
 An alternate checkout path can be supplied as the first argument. The script
 uses the portfolio's skill categories, brand assets and Simple Icons package.
-JavaScript and Anaconda are added directly to the profile's selection.
+JavaScript, Anaconda and Hugging Face are added directly to the profile's
+selection. The Agents row defines its own order.
 If the selection changes, update the image titles and alternative text
 in the README too.
 
@@ -38,7 +39,8 @@ Dark mode uses lighter blues for Java, MySQL, C++ and TypeScript.
 - NLTK: https://www.nltk.org/_static/img/favicon-32x32.png
 - LangGraph and LangChain: https://www.langchain.com/brand-assets and
   https://docs.langchain.com/oss/python/langgraph/overview (official standalone icons).
-- SQL and REST APIs use the portfolio's generic database and code glyphs.
+- Hugging Face uses the portfolio's `huggingface.svg` brand asset.
+- REST APIs uses the portfolio's generic code glyph.
 - Azure reuses the local vector mark from `stack-grid.svg` in `azure.svg`.
 - Claude and Codex reuse the local assets in `claude.svg` and `codex.svg`.
   See [the LobeHub license](../LOBEHUB-ICONS-LICENSE.txt) for the Codex mark.

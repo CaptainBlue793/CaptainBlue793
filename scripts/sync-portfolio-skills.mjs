@@ -16,12 +16,12 @@ if (!section) throw new Error('Cannot locate the portfolio Skills section.');
 const categories = new Map([...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
   .map(([, title, description]) => [title, description.split(' · ')]));
 const groups = [
-  { title: 'Languages', categories: ['Programming Languages'], additions: ['JavaScript'], iconCount: 6 },
+  { title: 'Languages', categories: ['Programming Languages'], additions: ['JavaScript'], iconCount: 5 },
   { title: 'Tools', categories: ['Development'], additions: ['Anaconda'], iconCount: 3 },
   { title: 'Databases', categories: ['Databases'], iconCount: 3 },
   { title: 'Web/Cloud', categories: ['Web Interfaces', 'APIs', 'Cloud'], iconCount: 7 },
-  { title: 'ML/AI', categories: ['AI/ML'], iconCount: 7 },
-  { title: 'Agents', categories: ['Agent Systems'], iconCount: 5 },
+  { title: 'ML/AI', categories: ['AI/ML'], additions: ['Hugging Face'], iconCount: 8 },
+  { title: 'Agents', additions: ['Ollama', 'Claude', 'Codex', 'LangGraph', 'LangChain'], iconCount: 5 },
 ];
 
 const assets = {
@@ -29,6 +29,7 @@ const assets = {
   ChromaDB: 'chromadb.svg', 'scikit-learn': 'scikitlearn.svg', OpenCV: 'opencv.svg',
   NLTK: 'nltk.png', LangGraph: 'langgraph.png', LangChain: 'langchain.png',
   Angular: 'angular.svg', AWS: 'aws.svg', Jupyter: 'jupyter.svg',
+  'Hugging Face': 'huggingface.svg',
 };
 const localAssets = { Azure: 'azure.svg', Claude: 'claude.svg', Codex: 'codex.svg' };
 const simple = {
@@ -70,17 +71,15 @@ function icon(name, theme, accent) {
       (['000000', '181717', '0F0F11'].includes(brand.hex) ? themes[theme].ink : `#${brand.hex}`);
     return `<svg viewBox="0 0 24 24" width="24" height="24"><path fill="${fill}" d="${brand.path}"/></svg>`;
   }
-  if (key !== 'SQL' && key !== 'REST APIs') throw new Error(`Missing portfolio icon: ${key}`);
-  const path = key === 'SQL'
-    ? '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>'
-    : '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/>';
+  if (key !== 'REST APIs') throw new Error(`Missing portfolio icon: ${key}`);
+  const path = '<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-16-2 20"/>';
   return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="${accent}" stroke-width="1.6">${path}</svg>`;
 }
 
 // Keep the profile's selection when DevDen adds more tools.
-const supported = new Set([...Object.keys(assets), ...Object.keys(localAssets), ...Object.keys(simple), 'SQL', 'REST APIs']);
+const supported = new Set([...Object.keys(assets), ...Object.keys(localAssets), ...Object.keys(simple), 'REST APIs']);
 for (const group of groups) {
-  const portfolioItems = group.categories.flatMap(category => {
+  const portfolioItems = (group.categories ?? []).flatMap(category => {
     const names = categories.get(category);
     if (!names) throw new Error(`Missing portfolio category: ${category}`);
     return names.map(name => name.replace(/^(AWS|Azure)\s*\(.*\)$/, '$1'));
@@ -103,16 +102,22 @@ for (const [theme, palette] of Object.entries(themes)) {
     const iconSize = narrow ? 16 : 24;
     const captionSize = narrow ? 7 : 8;
     const captionLineHeight = captionSize + 1;
+    const wrappedCaptions = {
+      'NVIDIA CUDA': ['NVIDIA', 'CUDA'],
+      'Hugging Face': ['Hugging', 'Face'],
+      'scikit-learn': ['scikit-', 'learn'],
+    };
     const slotCount = Math.max(...groups.map(group => group.items.length));
-    const slotWidth = (width - titleWidth - inset * 2) / slotCount;
 
     const panels = groups.map((group, i) => {
       const y = i * rowHeight;
+      const rowSlots = narrow ? Math.max(7, group.items.length) : slotCount;
+      const slotWidth = (width - titleWidth - inset * 2) / rowSlots;
       const logos = group.items.map((name, index) => {
         const center = titleWidth + inset + (index + 0.5) * slotWidth;
         const left = (center - iconSize / 2).toFixed(2);
         const top = narrow ? 6 : 8;
-        const captionLines = narrow && name === 'NVIDIA CUDA' ? ['NVIDIA', 'CUDA'] : [name];
+        const captionLines = narrow ? (wrappedCaptions[name] ?? [name]) : [name];
         const caption = captionLines.map((line, lineIndex) =>
           `<tspan x="${center.toFixed(2)}" y="${top + iconSize + captionSize + 3 + lineIndex * captionLineHeight}">${escape(line)}</tspan>`
         ).join('');
