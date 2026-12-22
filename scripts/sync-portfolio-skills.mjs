@@ -96,45 +96,39 @@ for (const [theme, palette] of Object.entries(themes)) {
   for (const layout of ['wide', 'narrow']) {
     const narrow = layout === 'narrow';
     const width = style.width[layout];
-    const columns = 2;
-    const columnWidth = width / columns;
-    const rowHeight = narrow ? 98 : 72;
-    const height = rowHeight * groups.length / columns;
-    const inset = narrow ? 7 : 11;
+    const titleWidth = Math.round(width * 0.18);
+    const rowHeight = narrow ? 44 : 52;
+    const height = rowHeight * groups.length;
+    const inset = narrow ? 6 : 10;
     const iconSize = narrow ? 16 : 24;
-    const captionSize = narrow ? 8 : 9;
-    const captionLines = {
-      'NVIDIA CUDA': ['NVIDIA', 'CUDA'],
-      'scikit-learn': ['scikit-', 'learn'],
-    };
+    const captionSize = narrow ? 7 : 8;
+    const captionLineHeight = captionSize + 1;
+    const slotCount = Math.max(...groups.map(group => group.items.length));
+    const slotWidth = (width - titleWidth - inset * 2) / slotCount;
 
     const panels = groups.map((group, i) => {
-      const x = (i % columns) * columnWidth;
-      const y = Math.floor(i / columns) * rowHeight;
-      const slots = narrow
-        ? (group.items.length === 7 ? 4 : 3)
-        : Math.max(6, group.items.length);
-      const slotWidth = (columnWidth - inset * 2) / slots;
+      const y = i * rowHeight;
       const logos = group.items.map((name, index) => {
-        const center = inset + (index % slots + 0.5) * slotWidth;
+        const center = titleWidth + inset + (index + 0.5) * slotWidth;
         const left = (center - iconSize / 2).toFixed(2);
-        const top = (narrow ? 21 : 24) + Math.floor(index / slots) * 37;
-        const caption = (captionLines[name] ?? [name]).map((line, lineIndex) =>
-          `<tspan x="${center.toFixed(2)}" y="${top + iconSize + 11 + lineIndex * 9}">${escape(line)}</tspan>`
+        const top = narrow ? 6 : 8;
+        const captionLines = narrow && name === 'NVIDIA CUDA' ? ['NVIDIA', 'CUDA'] : [name];
+        const caption = captionLines.map((line, lineIndex) =>
+          `<tspan x="${center.toFixed(2)}" y="${top + iconSize + captionSize + 3 + lineIndex * captionLineHeight}">${escape(line)}</tspan>`
         ).join('');
         return `<g aria-label="${escape(name)}"><title>${escape(name)}</title>
 <g transform="translate(${left} ${top}) scale(${iconSize / 24})">${icon(name, theme, palette.text)}</g>
 <text text-anchor="middle" font-size="${captionSize}" fill="${palette.text}">${caption}</text>
 </g>`;
       });
-      return `<g transform="translate(${x.toFixed(2)} ${y})">
-<text x="${inset}" y="${narrow ? 16 : 19}" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
+      return `<g transform="translate(0 ${y})">
+<text x="${inset}" y="${rowHeight / 2}" dominant-baseline="central" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
 ${logos.join('\n')}
 </g>`;
     });
-    const horizontalRules = [0.5, rowHeight + 0.5, 2 * rowHeight + 0.5, height - 0.5]
+    const horizontalRules = [...groups.map((_, i) => i * rowHeight + 0.5), height - 0.5]
       .map(y => `M0 ${y}H${width}`).join(' ');
-    const verticalRule = `M${columnWidth + 0.5} 7V${height - 7}`;
+    const verticalRule = `M${titleWidth + 0.5} 0.5V${height - 0.5}`;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="${style.fontFamily}" font-size="${style.fontSize}">
 <title id="title">Tech stack</title>
 <desc id="desc">${escape(description)}</desc>
