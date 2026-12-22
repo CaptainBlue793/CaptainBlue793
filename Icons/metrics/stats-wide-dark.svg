@@ -2,8 +2,8 @@
 <title id="title">GitHub metrics</title><desc id="desc">GitHub Overview · Public Repos: 15 · Pull Requests: 23 · Commits (12 mo): 2,123 · Contributions (12 mo): 2,154 · README Tier: B · Contribution Calendar · Period: 26 weeks · Current Streak: 6d · Best (12 mo): 7d</desc>
 <path d="M338.5 7V105" stroke="#30363d" fill="none" vector-effect="non-scaling-stroke"/>
 <g transform="translate(0 0)">
-<path transform="translate(9 7) scale(.875)" d="M2 13V3M2 13H15M5 10V7M9 10V3M13 10V5" fill="none" stroke="#437dbb" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="19" fill="#437dbb" font-size="9" font-weight="600">GitHub Overview</text>
+<path transform="translate(9 7) scale(.875)" d="M2 13V3M2 13H15M5 10V7M9 10V3M13 10V5" fill="none" stroke="#558dcb" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="19" fill="#558dcb" font-size="9" font-weight="600">GitHub Overview</text>
 <path d="M165.5 28V104" stroke="#30363d" fill="none" vector-effect="non-scaling-stroke"/>
 <text x="10" y="39" fill="#a3afbd" text-anchor="start">Public Repos:</text>
 <text x="154" y="39" fill="#e6edf3" text-anchor="end">15</text>
@@ -16,14 +16,14 @@
 <path d="M10 83.5H154" stroke="#30363d" fill="none" vector-effect="non-scaling-stroke"/>
 <text x="10" y="96" fill="#a3afbd" text-anchor="start">Contributions (12 mo):</text>
 <text x="154" y="96" fill="#e6edf3" text-anchor="end">2,154</text>
-<text x="247.5" y="38" fill="#437dbb" text-anchor="middle">README Tier</text>
-<circle cx="247.5" cy="74" r="24" stroke-width="7" stroke="#30363d" fill="#437dbb" fill-opacity=".12"/>
-<circle cx="247.5" cy="74" r="24" stroke-width="7" stroke="#437dbb" fill="none" pathLength="100" stroke-dasharray="41.50 100" stroke-linecap="round" transform="rotate(-90 247.5 74)"/>
+<text x="247.5" y="38" fill="#558dcb" text-anchor="middle">README Tier</text>
+<circle cx="247.5" cy="74" r="24" stroke-width="7" stroke="#30363d" fill="#558dcb" fill-opacity=".12"/>
+<circle cx="247.5" cy="74" r="24" stroke-width="7" stroke="#558dcb" fill="none" pathLength="100" stroke-dasharray="41.50 100" stroke-linecap="round" transform="rotate(-90 247.5 74)"/>
 <text x="247.5" y="74" fill="#e6edf3" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
 </g>
 <g transform="translate(346 0)">
-<path transform="translate(9 7) scale(.875)" d="M2 3H14V14H2ZM2 7H14M5 1V5M11 1V5" fill="none" stroke="#437dbb" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="19" fill="#437dbb" font-size="9" font-weight="600">Contribution Calendar</text>
+<path transform="translate(9 7) scale(.875)" d="M2 3H14V14H2ZM2 7H14M5 1V5M11 1V5" fill="none" stroke="#558dcb" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="19" fill="#558dcb" font-size="9" font-weight="600">Contribution Calendar</text>
 <path d="M240.5 28V104" stroke="#30363d" fill="none" vector-effect="non-scaling-stroke"/>
 <g transform="translate(0 12) scale(.74 .67)">
 <g transform="translate(74.00 57.00)" fill="#212830"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
