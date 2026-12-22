@@ -16,22 +16,12 @@ if (!section) throw new Error('Cannot locate the portfolio Skills section.');
 const categories = new Map([...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
   .map(([, title, description]) => [title, description.split(' · ')]));
 const groups = [
-  {
-    title: 'Languages & tools', categories: ['Programming Languages', 'Development'],
-    path: 'M2 3h12v10H2zM5 6l2 2-2 2m4 0h2.5',
-  },
-  {
-    title: 'Machine learning', categories: ['AI/ML'],
-    path: 'M4 4h8v8H4zM6.5 6.5h3v3h-3zM6 1v3m4-3v3m-4 8v3m4-3v3M1 6h3m-3 4h3m8-4h3m-3 4h3',
-  },
-  {
-    title: 'Data & agents', categories: ['Databases', 'Agent Systems'],
-    path: 'M2 4a6 2.5 0 1 0 12 0 6 2.5 0 1 0-12 0v8a6 2.5 0 0 0 12 0V4M2 8a6 2.5 0 0 0 12 0',
-  },
-  {
-    title: 'Web & cloud', categories: ['Web Interfaces', 'APIs', 'Cloud'],
-    path: 'M4.5 13A3.5 3.5 0 0 1 4 6a4.5 4.5 0 0 1 8.8 1.1A3 3 0 0 1 12 13Z',
-  },
+  { title: 'Languages', categories: ['Programming Languages'], iconCount: 5 },
+  { title: 'Tools', categories: ['Development'], iconCount: 2 },
+  { title: 'Databases', categories: ['Databases'], iconCount: 4 },
+  { title: 'Web/Cloud', categories: ['Web Interfaces', 'APIs', 'Cloud'], iconCount: 7 },
+  { title: 'ML/AI', categories: ['AI/ML'], iconCount: 7 },
+  { title: 'Agents', categories: ['Agent Systems'], iconCount: 3 },
 ];
 
 const assets = {
@@ -94,7 +84,7 @@ for (const group of groups) {
     if (!names) throw new Error(`Missing portfolio category: ${category}`);
     return names.map(name => name.replace(/^(AWS|Azure)\s*\(.*\)$/, '$1'));
   }).filter(name => supported.has(name));
-  if (group.items.length !== 7) throw new Error(`Check the seven logos for ${group.title}`);
+  if (group.items.length !== group.iconCount) throw new Error(`Unexpected logo count for ${group.title}`);
 }
 
 // Embed the gradient so the rules don't each occupy a separate README line.
@@ -105,33 +95,39 @@ for (const [theme, palette] of Object.entries(themes)) {
   const rule = theme === 'dark' ? '#30363d' : '#d0d7de';
   const description = groups.map(g => `${g.title}: ${g.items.join(', ')}`).join('. ');
   for (const layout of ['wide', 'narrow']) {
-    // Both layouts keep the four groups in a 2 x 2 grid.
     const narrow = layout === 'narrow';
-    // Match the metrics viewBox so both graphics scale text identically.
     const width = style.width[layout];
-    const rowHeight = narrow ? 51 : 68;
-    const height = rowHeight * 2;
-    const columnStep = width / 2 + (narrow ? 5 : 8);
-    const iconStep = narrow ? 21.5 : 46;
+    const columns = 3;
+    const columnWidth = width / columns;
+    const firstRowHeight = narrow ? 49 : 63;
+    const height = firstRowHeight + (narrow ? 68 : 63);
+    const inset = narrow ? 7 : 11;
+    const iconSize = narrow ? 16 : 24;
+    const iconGap = narrow ? 4 : 5;
+
     const panels = groups.map((group, i) => {
-      const x = (i % 2) * columnStep;
-      const y = Math.floor(i / 2) * rowHeight;
+      const x = (i % columns) * columnWidth;
+      const y = i < columns ? 0 : firstRowHeight;
+      // Keep the seven-logo groups legible on phones by wrapping within their cells.
+      const logosPerLine = narrow && group.items.length > 5 ? 4 : group.items.length;
       const logos = group.items.map((name, index) => {
-        const left = (narrow ? 7 : 10) + index * iconStep;
-        return `<g transform="translate(${left} ${narrow ? 25 : 32}) scale(${narrow ? 0.6875 : 1})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
+        const left = inset + (index % logosPerLine) * (iconSize + iconGap);
+        const top = (narrow ? 24 : 30) + Math.floor(index / logosPerLine) * (iconSize + iconGap);
+        return `<g transform="translate(${left} ${top}) scale(${iconSize / 24})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
       });
-      return `<g transform="translate(${x} ${y})">
-<path transform="translate(${narrow ? 6 : 9} ${narrow ? 7 : 9}) scale(${narrow ? 0.75 : 0.875})" d="${group.path}" fill="none" stroke="${palette.blue}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="${narrow ? 22 : 32}" y="${narrow ? 17 : 21}" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
+      return `<g transform="translate(${x.toFixed(2)} ${y})">
+<text x="${inset}" y="${narrow ? 16 : 19}" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
 ${logos.join('\n')}
 </g>`;
     });
+    const columnRules = [columnWidth, columnWidth * 2]
+      .map(x => `M${x.toFixed(2)} 7V${height - 7}`).join(' ');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="${style.fontFamily}" font-size="${style.fontSize}">
 <title id="title">Tech stack</title>
 <desc id="desc">${escape(description)}</desc>
 ${divider}
 <use href="#divider" y="${height - 2}"/>
-<path d="M0 ${rowHeight + 0.5}H${width} M${width/2 + 0.5} 8V${height - 8}" stroke="${rule}" fill="none" vector-effect="non-scaling-stroke"/>
+<path d="M0 ${firstRowHeight + 0.5}H${width} ${columnRules}" stroke="${rule}" fill="none" vector-effect="non-scaling-stroke"/>
 ${panels.join('\n')}
 </svg>
 `;
