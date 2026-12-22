@@ -16,16 +16,16 @@ if (!section) throw new Error('Cannot locate the portfolio Skills section.');
 const categories = new Map([...section.matchAll(/title: '([^']+)',\s*description: '([^']+)'/g)]
   .map(([, title, description]) => [title, description.split(' · ')]));
 const groups = [
-  { title: 'Languages', categories: ['Programming Languages'], iconCount: 5 },
-  { title: 'Tools', categories: ['Development'], iconCount: 2 },
-  { title: 'Databases', categories: ['Databases'], iconCount: 4 },
+  { title: 'Languages', categories: ['Programming Languages'], additions: ['JavaScript'], iconCount: 6 },
+  { title: 'Tools', categories: ['Development'], additions: ['Anaconda'], iconCount: 3 },
+  { title: 'Databases', categories: ['Databases'], iconCount: 3 },
   { title: 'Web/Cloud', categories: ['Web Interfaces', 'APIs', 'Cloud'], iconCount: 7 },
   { title: 'ML/AI', categories: ['AI/ML'], iconCount: 7 },
   { title: 'Agents', categories: ['Agent Systems'], iconCount: 5 },
 ];
 
 const assets = {
-  Python: 'python.svg', Java: 'java.svg', Oracle: 'oracle.svg', MySQL: 'mysql.svg',
+  Python: 'python.svg', Java: 'java.svg', MySQL: 'mysql.svg',
   ChromaDB: 'chromadb.svg', 'scikit-learn': 'scikitlearn.svg', OpenCV: 'opencv.svg',
   NLTK: 'nltk.png', LangGraph: 'langgraph.png', LangChain: 'langchain.png',
   Angular: 'angular.svg', AWS: 'aws.svg', Jupyter: 'jupyter.svg',
@@ -33,6 +33,7 @@ const assets = {
 const localAssets = { Azure: 'azure.svg', Claude: 'claude.svg', Codex: 'codex.svg' };
 const simple = {
   'C++': 'siCplusplus', TypeScript: 'siTypescript',
+  JavaScript: 'siJavascript', Anaconda: 'siAnaconda',
   Snowflake: 'siSnowflake', PyTorch: 'siPytorch', TensorFlow: 'siTensorflow',
   spaCy: 'siSpacy', 'NVIDIA CUDA': 'siNvidia', Ollama: 'siOllama',
   Streamlit: 'siStreamlit', FastAPI: 'siFastapi',
@@ -58,7 +59,6 @@ function icon(name, theme, accent) {
       const resized = attributes.replace(/\s(?:width|height)="[^"]*"/g, '');
       return `<svg${resized} width="24" height="24">`;
     });
-    if (key === 'Oracle') svg = svg.replaceAll('#100f0e', '#C74634');
     if (theme === 'dark' && key === 'MySQL') svg = svg.replaceAll('#00618A', '#63bde6');
     if (theme === 'dark' && key === 'Java') svg = svg.replaceAll('#0074BD', '#58b5ed');
     return svg;
@@ -80,11 +80,13 @@ function icon(name, theme, accent) {
 // Keep the profile's selection when DevDen adds more tools.
 const supported = new Set([...Object.keys(assets), ...Object.keys(localAssets), ...Object.keys(simple), 'SQL', 'REST APIs']);
 for (const group of groups) {
-  group.items = group.categories.flatMap(category => {
+  const portfolioItems = group.categories.flatMap(category => {
     const names = categories.get(category);
     if (!names) throw new Error(`Missing portfolio category: ${category}`);
     return names.map(name => name.replace(/^(AWS|Azure)\s*\(.*\)$/, '$1'));
-  }).filter(name => supported.has(name));
+  });
+  group.items = [...new Set([...portfolioItems, ...(group.additions ?? [])])]
+    .filter(name => supported.has(name));
   if (group.items.length !== group.iconCount) throw new Error(`Unexpected logo count for ${group.title}`);
 }
 
@@ -96,19 +98,34 @@ for (const [theme, palette] of Object.entries(themes)) {
     const width = style.width[layout];
     const columns = 2;
     const columnWidth = width / columns;
-    const rowHeight = narrow ? 43 : 56;
+    const rowHeight = narrow ? 98 : 72;
     const height = rowHeight * groups.length / columns;
     const inset = narrow ? 7 : 11;
     const iconSize = narrow ? 16 : 24;
-    const iconGap = narrow ? 4 : 5;
+    const captionSize = narrow ? 8 : 9;
+    const captionLines = {
+      'NVIDIA CUDA': ['NVIDIA', 'CUDA'],
+      'scikit-learn': ['scikit-', 'learn'],
+    };
 
     const panels = groups.map((group, i) => {
       const x = (i % columns) * columnWidth;
       const y = Math.floor(i / columns) * rowHeight;
+      const slots = narrow
+        ? (group.items.length === 7 ? 4 : 3)
+        : Math.max(6, group.items.length);
+      const slotWidth = (columnWidth - inset * 2) / slots;
       const logos = group.items.map((name, index) => {
-        const left = inset + index * (iconSize + iconGap);
-        const top = narrow ? 21 : 25;
-        return `<g transform="translate(${left} ${top}) scale(${iconSize / 24})" aria-label="${escape(name)}"><title>${escape(name)}</title>${icon(name, theme, palette.text)}</g>`;
+        const center = inset + (index % slots + 0.5) * slotWidth;
+        const left = (center - iconSize / 2).toFixed(2);
+        const top = (narrow ? 21 : 24) + Math.floor(index / slots) * 37;
+        const caption = (captionLines[name] ?? [name]).map((line, lineIndex) =>
+          `<tspan x="${center.toFixed(2)}" y="${top + iconSize + 11 + lineIndex * 9}">${escape(line)}</tspan>`
+        ).join('');
+        return `<g aria-label="${escape(name)}"><title>${escape(name)}</title>
+<g transform="translate(${left} ${top}) scale(${iconSize / 24})">${icon(name, theme, palette.text)}</g>
+<text text-anchor="middle" font-size="${captionSize}" fill="${palette.text}">${caption}</text>
+</g>`;
       });
       return `<g transform="translate(${x.toFixed(2)} ${y})">
 <text x="${inset}" y="${narrow ? 16 : 19}" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
