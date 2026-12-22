@@ -13,10 +13,10 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="Icons/tech/stack-narrow-dark.svg">
-    <source media="(max-width: 680px)" srcset="Icons/tech/stack-narrow-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="Icons/tech/stack-wide-dark.svg">
-    <img src="Icons/tech/stack-wide-light.svg" width="72.1%" title="Languages: Python, Java, C++, TypeScript, SQL. Tools: Git, Jupyter. Databases: Snowflake, Oracle, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex" alt="Languages: Python, Java, C++, TypeScript, SQL. Tools: Git, Jupyter. Databases: Snowflake, Oracle, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex">
+    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/abce7dec9e104d004140e9a7f7c7abd4d9971d0a/Icons/tech/stack-narrow-dark.svg">
+    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/abce7dec9e104d004140e9a7f7c7abd4d9971d0a/Icons/tech/stack-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/abce7dec9e104d004140e9a7f7c7abd4d9971d0a/Icons/tech/stack-wide-dark.svg">
+    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/abce7dec9e104d004140e9a7f7c7abd4d9971d0a/Icons/tech/stack-wide-light.svg" width="72.1%" title="Languages: Python, Java, C++, TypeScript, SQL. Tools: Git, Jupyter. Databases: Snowflake, Oracle, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex" alt="Languages: Python, Java, C++, TypeScript, SQL. Tools: Git, Jupyter. Databases: Snowflake, Oracle, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex">
   </picture><br>
   <picture>
     <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="Icons/metrics/stats-narrow-dark.svg">

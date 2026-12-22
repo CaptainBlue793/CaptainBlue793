@@ -15,6 +15,10 @@ uses the portfolio's skill categories, brand assets and Simple Icons package.
 If the selection changes, update the image titles and alternative text
 in the README too.
 
+The profile README pins the stack image URLs to a Git commit so each revision
+gets a fresh URL. After committing regenerated SVGs, point the four stack
+URLs in the README at that commit.
+
 The original `skills-light.svg` and `skills-dark.svg` remain available as
 the previous design. The Cascadia Mono label outlines belong to that version.
 
