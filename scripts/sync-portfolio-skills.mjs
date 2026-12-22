@@ -21,7 +21,7 @@ const groups = [
   { title: 'Databases', categories: ['Databases'], iconCount: 4 },
   { title: 'Web/Cloud', categories: ['Web Interfaces', 'APIs', 'Cloud'], iconCount: 7 },
   { title: 'ML/AI', categories: ['AI/ML'], iconCount: 7 },
-  { title: 'Agents', categories: ['Agent Systems'], iconCount: 3 },
+  { title: 'Agents', categories: ['Agent Systems'], iconCount: 5 },
 ];
 
 const assets = {
@@ -30,6 +30,7 @@ const assets = {
   NLTK: 'nltk.png', LangGraph: 'langgraph.png', LangChain: 'langchain.png',
   Angular: 'angular.svg', AWS: 'aws.svg', Jupyter: 'jupyter.svg',
 };
+const localAssets = { Azure: 'azure.svg', Claude: 'claude.svg', Codex: 'codex.svg' };
 const simple = {
   'C++': 'siCplusplus', TypeScript: 'siTypescript',
   Snowflake: 'siSnowflake', PyTorch: 'siPytorch', TensorFlow: 'siTensorflow',
@@ -44,10 +45,10 @@ const themes = {
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 function icon(name, theme, accent) {
   const key = name.startsWith('AWS') ? 'AWS' : name.startsWith('Azure') ? 'Azure' : name;
-  if (key === 'Azure') return readFileSync(resolve(root, 'Icons/tech/azure.svg'), 'utf8');
-  if (assets[key]) {
-    const file = key === 'AWS' && theme === 'dark' ? 'aws-dark.svg' : assets[key];
-    const data = readFileSync(resolve(portfolio, 'public/images/brands', file));
+  if (localAssets[key] || assets[key]) {
+    const file = key === 'AWS' && theme === 'dark' ? 'aws-dark.svg' : localAssets[key] ?? assets[key];
+    const directory = localAssets[key] ? resolve(root, 'Icons/tech') : resolve(portfolio, 'public/images/brands');
+    const data = readFileSync(resolve(directory, file));
     if (file.endsWith('.png')) {
       const background = key === 'NLTK' ? '<rect width="24" height="24" rx="2" fill="#ffffff"/>' : '';
       return `${background}<image width="24" height="24" href="data:image/png;base64,${data.toString('base64')}"/>`;
@@ -77,7 +78,7 @@ function icon(name, theme, accent) {
 }
 
 // Keep the profile's selection when DevDen adds more tools.
-const supported = new Set([...Object.keys(assets), ...Object.keys(simple), 'SQL', 'Azure', 'REST APIs']);
+const supported = new Set([...Object.keys(assets), ...Object.keys(localAssets), ...Object.keys(simple), 'SQL', 'REST APIs']);
 for (const group of groups) {
   group.items = group.categories.flatMap(category => {
     const names = categories.get(category);
