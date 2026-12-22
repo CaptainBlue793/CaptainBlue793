@@ -19,10 +19,10 @@
     <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/0ee44305b03610d72d886d62f72b9a203502b022/Icons/tech/stack-wide-light.svg" width="72.1%" title="Languages: Python, Java, C++, TypeScript, SQL, JavaScript. Tools: Git, Jupyter, Anaconda. Databases: Snowflake, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex" alt="Languages: Python, Java, C++, TypeScript, SQL, JavaScript. Tools: Git, Jupyter, Anaconda. Databases: Snowflake, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex">
   </picture><br>
   <picture>
-    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-dark.svg?v=blue-0ee4430">
-    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-light.svg?v=blue-0ee4430">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-dark.svg?v=blue-0ee4430">
-    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-light.svg?v=blue-0ee4430" width="72.1%" title="GitHub overview and contribution calendar" alt="Public repositories, pull requests, commits, contributions, README tier, and a 3D contribution calendar with current and best streaks.">
+    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-dark.svg?v=blue-278df32">
+    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-light.svg?v=blue-278df32">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-dark.svg?v=blue-278df32">
+    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-light.svg?v=blue-278df32" width="72.1%" title="GitHub overview and contribution calendar" alt="Public repositories, pull requests, commits, contributions, README tier, and a 3D contribution calendar with current and best streaks.">
   </picture><br>
   <img src="Icons/tech/wave-footer.svg" width="72.1%" alt="Decorative wave footer">
 </p>
