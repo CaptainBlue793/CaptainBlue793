@@ -2,5 +2,6 @@
   "fontFamily": "Segoe UI,Arial,sans-serif",
   "fontSize": 9,
   "bodyFontSize": 8,
+  "headingColor": { "dark": "#c5a7f7", "light": "#60349a" },
   "width": { "wide": 676, "narrow": 330 }
 }

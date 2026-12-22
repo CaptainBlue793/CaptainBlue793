@@ -40,8 +40,8 @@ const simple = {
   GraphQL: 'siGraphql', Git: 'siGit',
 };
 const themes = {
-  dark: { text: '#F0F6FC', blue: '#58a6ff', ink: '#ffffff' },
-  light: { text: '#24292F', blue: '#0969da', ink: '#181717' },
+  dark: { text: '#F0F6FC', ink: '#ffffff' },
+  light: { text: '#24292F', ink: '#181717' },
 };
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 function icon(name, theme, accent) {
@@ -122,7 +122,7 @@ for (const [theme, palette] of Object.entries(themes)) {
 </g>`;
       });
       return `<g transform="translate(0 ${y})">
-<text x="${inset}" y="${rowHeight / 2}" dominant-baseline="central" fill="${palette.blue}" font-weight="600">${escape(group.title)}</text>
+<text x="${inset}" y="${rowHeight / 2}" dominant-baseline="central" fill="${style.headingColor[theme]}" font-weight="600">${escape(group.title)}</text>
 ${logos.join('\n')}
 </g>`;
     });

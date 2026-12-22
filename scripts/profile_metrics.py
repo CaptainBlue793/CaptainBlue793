@@ -88,7 +88,7 @@ class Panel:
         dark = theme == "dark"
         self.ink = "#e6edf3" if dark else "#1f2328"
         self.muted = "#a3afbd" if dark else "#59636e"
-        self.blue = "#58a6ff" if dark else "#0969da"
+        self.accent = STYLE["headingColor"][theme]
         self.rule = "#30363d" if dark else "#d8dee4"
         self.green = ["#212830", "#0e4429", "#006d32", "#26a641", "#39d353"] if dark else [
             "#eaeef2", "#aceebb", "#4ac26b", "#2da44e", "#116329"]
@@ -103,10 +103,10 @@ class Panel:
         self.labels.append(label)
         self.items.append(
             f'<path transform="translate(9 7) scale(.875)" d="{ICONS[symbol]}" fill="none" '
-            f'stroke="{self.blue}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>'
+            f'stroke="{self.accent}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>'
         )
         self.items.append(
-            f'<text x="32" y="19" fill="{self.blue}" font-size="{STYLE["fontSize"]}" '
+            f'<text x="32" y="19" fill="{self.accent}" font-size="{STYLE["fontSize"]}" '
             f'font-weight="600">{escape(label)}</text>'
         )
 
@@ -141,14 +141,16 @@ def overview(panel, user, repos):
         left=10, right=154, first_baseline=39, row_height=19,
     )
     panel.labels.append(f"README Tier: {tier}")
-    panel.text(247.5, 40, "README Tier", panel.muted, anchor="middle")
+    cx, cy, radius = 247.5, 74, 24
+    ring = f'cx="{cx}" cy="{cy}" r="{radius}" stroke-width="7"'
+    panel.text(cx, 38, "README Tier", panel.accent, anchor="middle")
     panel.items.extend([
-        f'<circle cx="247.5" cy="74" r="23" stroke="{panel.rule}" stroke-width="3" fill="none"/>',
-        f'<circle cx="247.5" cy="74" r="23" stroke="{panel.green[3]}" stroke-width="3" fill="none" '
+        f'<circle {ring} stroke="{panel.rule}" fill="{panel.accent}" fill-opacity=".12"/>',
+        f'<circle {ring} stroke="{panel.accent}" fill="none" '
         f'pathLength="100" stroke-dasharray="{score * 100:.2f} 100" stroke-linecap="round" '
-        'transform="rotate(-90 247.5 74)"/>',
-        f'<text x="247.5" y="74" fill="{panel.ink}" font-size="{STYLE["fontSize"]}" '
-        f'font-weight="600" text-anchor="middle" dominant-baseline="central">{escape(tier)}</text>',
+        f'transform="rotate(-90 {cx} {cy})"/>',
+        f'<text x="{cx}" y="{cy}" fill="{panel.ink}" font-size="18" '
+        f'font-weight="700" text-anchor="middle" dominant-baseline="central">{escape(tier)}</text>',
     ])
 
 
