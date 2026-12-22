@@ -13,16 +13,16 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/4992d81f25cc401fe5e2eaada8df89f453516bb5/Icons/tech/stack-narrow-dark.svg">
-    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/4992d81f25cc401fe5e2eaada8df89f453516bb5/Icons/tech/stack-narrow-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/4992d81f25cc401fe5e2eaada8df89f453516bb5/Icons/tech/stack-wide-dark.svg">
-    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/4992d81f25cc401fe5e2eaada8df89f453516bb5/Icons/tech/stack-wide-light.svg" width="72.1%" title="Languages: Python, Java, C++, TypeScript, SQL, JavaScript. Tools: Git, Jupyter, Anaconda. Databases: Snowflake, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex" alt="Languages: Python, Java, C++, TypeScript, SQL, JavaScript. Tools: Git, Jupyter, Anaconda. Databases: Snowflake, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex">
+    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/a449a74127adf20acf0f229ce1dff26a080310c4/Icons/tech/stack-narrow-dark.svg">
+    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/a449a74127adf20acf0f229ce1dff26a080310c4/Icons/tech/stack-narrow-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/a449a74127adf20acf0f229ce1dff26a080310c4/Icons/tech/stack-wide-dark.svg">
+    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/a449a74127adf20acf0f229ce1dff26a080310c4/Icons/tech/stack-wide-light.svg" width="72.1%" title="Languages: Python, Java, C++, TypeScript, SQL, JavaScript. Tools: Git, Jupyter, Anaconda. Databases: Snowflake, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex" alt="Languages: Python, Java, C++, TypeScript, SQL, JavaScript. Tools: Git, Jupyter, Anaconda. Databases: Snowflake, MySQL, ChromaDB. Web/Cloud: Angular, Streamlit, FastAPI, REST APIs, GraphQL, AWS, Azure. ML/AI: PyTorch, TensorFlow, scikit-learn, OpenCV, spaCy, NLTK, NVIDIA CUDA. Agents: LangGraph, LangChain, Ollama, Claude, Codex">
   </picture><br>
   <picture>
-    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-dark.svg?v=tier-2">
-    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-light.svg?v=tier-2">
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-dark.svg?v=tier-2">
-    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-light.svg?v=tier-2" width="72.1%" title="GitHub overview and contribution calendar" alt="Public repositories, pull requests, commits, contributions, README tier, and a 3D contribution calendar with current and best streaks.">
+    <source media="(max-width: 680px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-dark.svg?v=green-1">
+    <source media="(max-width: 680px)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-narrow-light.svg?v=green-1">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-dark.svg?v=green-1">
+    <img src="https://raw.githubusercontent.com/CaptainBlue793/CaptainBlue793/main/Icons/metrics/stats-wide-light.svg?v=green-1" width="72.1%" title="GitHub overview and contribution calendar" alt="Public repositories, pull requests, commits, contributions, README tier, and a 3D contribution calendar with current and best streaks.">
   </picture><br>
   <img src="Icons/tech/wave-footer.svg" width="72.1%" alt="Decorative wave footer">
 </p>
