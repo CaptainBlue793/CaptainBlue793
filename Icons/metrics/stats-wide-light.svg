@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="676" height="112" viewBox="0 0 676 112" font-family="Segoe UI,Arial,sans-serif" font-size="8" style="font-variant-numeric: tabular-nums" role="img" aria-labelledby="title desc">
-<title id="title">GitHub metrics</title><desc id="desc">GitHub Overview · Public Repos: 15 · Pull Requests: 24 · Commits (12 mo): 2,190 · Contributions (12 mo): 2,222 · README Tier: B · Contribution Calendar · Period: 26 weeks · Current Streak: 1d · Best (12 mo): 10d</desc>
+<title id="title">GitHub metrics</title><desc id="desc">GitHub Overview · Public Repos: 15 · Pull Requests: 24 · Commits (12 mo): 2,190 · Contributions (12 mo): 2,222 · README Tier: B · Contribution Calendar · Period: 26 weeks · Current Streak: 0d · Best (12 mo): 10d</desc>
 <path d="M338.5 7V105" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
 <g transform="translate(0 0)">
 <path transform="translate(9 7) scale(.875)" d="M2 13V3M2 13H15M5 10V7M9 10V3M13 10V5" fill="none" stroke="#558dcb" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
@@ -204,12 +204,13 @@
 <g transform="translate(305.25 110.75)" fill="#eaeef2"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 <g transform="translate(296.00 110.90)" fill="#aceebb"><path d="M-9 0l9 2.05 9-2.05v3l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v3l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v3l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 <g transform="translate(286.75 115.05)" fill="#eaeef2"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
+<g transform="translate(277.50 117.20)" fill="#eaeef2"><path d="M-9 0l9 2.05 9-2.05v1l-9 2.05-9-2.05Z"/><path d="M-9 0l9 2.05v1l-9-2.05Z" fill="#000" opacity=".18"/><path d="M9 0L0 2.05v1l9-2.05Z" fill="#000" opacity=".36"/><path d="M0-2.05L9 0 0 2.05-9 0Z"/></g>
 </g>
 <text x="248" y="46" fill="#59636e" text-anchor="start">Period:</text>
 <text x="322" y="46" fill="#1f2328" text-anchor="end">26 weeks</text>
 <path d="M248 52.5H322" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
 <text x="248" y="68" fill="#59636e" text-anchor="start">Current Streak:</text>
-<text x="322" y="68" fill="#1f2328" text-anchor="end">1d</text>
+<text x="322" y="68" fill="#1f2328" text-anchor="end">0d</text>
 <path d="M248 74.5H322" stroke="#d8dee4" fill="none" vector-effect="non-scaling-stroke"/>
 <text x="248" y="90" fill="#59636e" text-anchor="start">Best (12 mo):</text>
 <text x="322" y="90" fill="#1f2328" text-anchor="end">10d</text>
